@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>איסור והיתר</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--color-primary:#2E5C4E;--color-on-primary:#fff;--color-surface:#FBFAF7;--color-on-surface:#1B1C19;--color-on-surface-variant:#5A5B55;--color-surface-container-high:#ECEAE3;--color-outline:#79796F;--color-error:#B3261E;
+--color-primary-tint:#2E5C4E0F;--color-primary-subtle:#2E5C4E1F;--color-primary-edge:#2E5C4E59;--color-line:#79796F33;
+--font-ui:'Rubik',system-ui,sans-serif;--font-main:'FrankRuhlCLM','David','Times New Roman',serif;--scale:1;--ui-base:15px;--font-size-base:calc(var(--ui-base) * var(--scale));--line-height:1.5;--reading-size:22px;--comm-size:20px;--font-comm:'NotoRashiHebrew','David',serif;--color-secondary:#625B71;--color-on-secondary:#FFFFFF;--color-tertiary:#7D5260;--color-on-error:#FFFFFF;--color-surface-container-highest:#E6E0E9;--color-secondary-subtle:rgba(98,91,113,.12);--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-pill:999px;
+--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--ease:.16s cubic-bezier(.2,0,.2,1)}
+html,body{height:100%}
+body{font-family:var(--font-ui);font-size:var(--font-size-base);line-height:var(--line-height);background:var(--color-surface);color:var(--color-on-surface);direction:rtl;overflow:hidden;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+.icon{width:1.25em;height:1.25em;flex-shrink:0;display:block}
+.app{display:flex;flex-direction:column;height:100%}
+.topbar{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;padding:var(--sp-3) var(--sp-4);background:var(--color-surface-container-high);border-bottom:1px solid var(--color-line);flex-shrink:0}
+.icon-btn{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--color-on-surface-variant);transition:background var(--ease)}
+.icon-btn:hover,.icon-btn:focus-visible{background:var(--color-primary-subtle);outline:none}
+.titles{display:flex;flex-direction:column;min-width:0;flex:1 1 180px}
+.crumbs{font-size:.8em;color:var(--color-on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumbs:empty{display:none}
+.crumb{border:0;background:none;color:inherit;padding:0}.crumb:hover{color:var(--color-primary);text-decoration:underline}
+.crumb-sep{margin-inline:var(--sp-1);opacity:.6}
+.titles h1{font-size:1.1em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search{display:flex;align-items:center;gap:var(--sp-2);flex:1 1 240px;max-width:360px;padding:0 var(--sp-3);height:38px;border:1px solid var(--color-line);border-radius:var(--radius-pill);background:var(--color-surface);color:var(--color-on-surface-variant)}
+.search:focus-within{border-color:var(--color-primary);box-shadow:0 0 0 2px var(--color-primary-subtle)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:var(--color-on-surface)}
+.search .icon-btn{width:26px;height:26px}
+.content{flex:1;overflow-y:auto;padding:var(--sp-4) var(--sp-4) var(--sp-5)}
+.content>*{max-width:860px;margin-inline:auto}
+.page-head{display:flex;align-items:flex-start;gap:var(--sp-3);margin-bottom:var(--sp-3)}
+.page-head-text{flex:1;min-width:0}
+.page-head-name{font-family:var(--font-main);font-size:1.7em;line-height:1.25;font-weight:700}
+.page-head-meta{font-size:.88em;color:var(--color-on-surface-variant)}
+.card{background:var(--color-primary-tint);border-radius:var(--radius-md);padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-3)}
+.card p{font-family:var(--font-main);font-size:1.12em;line-height:1.7}
+.section-head{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-5) 0 var(--sp-2)}
+.section-title{font-size:.86em;font-weight:600;color:var(--color-on-surface-variant);letter-spacing:.02em}
+.section-rule{flex:1;height:1px;background:var(--color-line)}
+.section-count{font-size:.8em;color:var(--color-on-surface-variant);font-variant-numeric:tabular-nums}
+.link-btn{border:0;background:none;color:var(--color-primary);font-size:.85em;padding:0}.link-btn:hover{text-decoration:underline}
+.list{display:flex;flex-direction:column;gap:var(--sp-2)}
+.list.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.row,.layer>summary{display:flex;align-items:center;gap:var(--sp-3);width:100%;text-align:right;padding:11px var(--sp-3);border:1px solid var(--color-line);border-radius:var(--radius-md);background:var(--color-surface);transition:background var(--ease),border-color var(--ease);list-style:none}
+.layer>summary::-webkit-details-marker{display:none}
+.row:hover,.row:focus-visible,.layer>summary:hover{background:var(--color-primary-tint);border-color:var(--color-primary-edge);outline:none}
+.row.is-off{opacity:.55;cursor:default}.row.is-off:hover{background:var(--color-surface);border-color:var(--color-line)}
+.row-body{flex:1;min-width:0;display:block}
+.row-title{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.row-sub{display:block;font-size:.85em;color:var(--color-on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-count{font-size:.82em;color:var(--color-on-surface-variant);flex-shrink:0;font-variant-numeric:tabular-nums}
+.chev{color:var(--color-on-surface-variant);flex-shrink:0;transition:transform var(--ease)}
+.badge{flex-shrink:0;min-width:3.6em;text-align:center;font-size:.78em;font-weight:600;padding:2px 8px;border-radius:var(--radius-pill);background:var(--color-primary-subtle);color:var(--color-primary)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.chip{border:1px solid var(--color-line);background:transparent;border-radius:var(--radius-pill);padding:5px 14px;font-size:.92em;transition:background var(--ease)}
+.chip:hover,.chip:focus-visible{background:var(--color-primary-subtle);outline:none}
+.chip.on{background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary)}
+.btn{border:1px solid var(--color-line);background:var(--color-surface);border-radius:var(--radius-pill);padding:6px 14px;font-size:.9em;white-space:nowrap;transition:background var(--ease)}
+.btn:hover,.btn:focus-visible{background:var(--color-primary-subtle);outline:none}
+.bar{position:sticky;top:calc(-1*var(--sp-4));z-index:2;display:flex;align-items:center;gap:var(--sp-3);margin:calc(-1*var(--sp-4)) auto var(--sp-3);padding:var(--sp-2) 0;background:var(--color-surface);border-bottom:1px solid var(--color-line)}
+.jump{flex:1;display:flex;gap:var(--sp-2);overflow-x:auto;scrollbar-width:none;padding:2px 0}.jump::-webkit-scrollbar{display:none}.jump .chip{white-space:nowrap}
+.fs{display:flex;gap:var(--sp-1)}.fs .btn{padding:4px 10px}
+.text{font-family:var(--font-main);font-size:calc(var(--reading-size) * var(--scale));line-height:1.9}
+.text p{margin-bottom:.7em}
+.layer{margin-bottom:var(--sp-2)}
+.layer[open]>summary{border-color:var(--color-primary-edge);background:var(--color-primary-tint)}
+.layer[open]>summary .chev{transform:rotate(-90deg)}
+.layer-body{padding:var(--sp-2) var(--sp-3) var(--sp-1)}
+.it{padding:var(--sp-3) 0;border-bottom:1px solid var(--color-line);font-family:var(--font-comm);font-size:calc(var(--comm-size) * var(--scale));line-height:1.85;white-space:pre-wrap}
+.it:last-of-type{border-bottom:0}
+.it .hd{display:block;font-family:var(--font-ui);font-size:.68em;font-weight:600;color:var(--color-primary);margin-bottom:2px}
+.text b,.it b,.text strong,.it strong{font-weight:700}
+.text small,.it small{font-size:.82em;color:var(--color-on-surface-variant)}
+.note{padding:var(--sp-5) 0;color:var(--color-on-surface-variant);text-align:center}
+.spin{display:inline-block;width:16px;height:16px;margin-inline-start:8px;vertical-align:-3px;border:2px solid var(--color-primary-subtle);border-top-color:var(--color-primary);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--color-on-surface);color:var(--color-surface);padding:8px 16px;border-radius:var(--radius-sm);font-size:.9em}
+.form{display:flex;flex-direction:column;gap:var(--sp-3)}.form label{display:flex;flex-direction:column;gap:4px;font-size:.88em;color:var(--color-on-surface-variant)}
+.form input,.form textarea{font:inherit;color:var(--color-on-surface);background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-md);padding:8px 12px}
+.form input:focus,.form textarea:focus{outline:0;border-color:var(--color-primary)}.form-actions{display:flex;gap:var(--sp-2)}
+.btn.on{background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary)}.star{font-size:1.3em}
+@media (max-width:640px){.list.grid{grid-template-columns:1fr}.page-head-name{font-size:1.45em}}
+
+/* ===== עיצוב ללימוד ===== */
+.content{padding:var(--sp-5) var(--sp-4) 48px;background:linear-gradient(180deg,var(--color-primary-tint),transparent 240px) no-repeat}
+.card{border-radius:var(--radius-lg)}
+.card.hero{background:linear-gradient(135deg,var(--color-primary-subtle),var(--color-primary-tint));border:1px solid var(--color-primary-edge);padding:var(--sp-5)}
+.hero h2{font-family:var(--font-main);font-size:1.7em;line-height:1.3;margin-bottom:var(--sp-2)}
+.hero p{font-family:var(--font-ui);font-size:.95em;line-height:1.7;color:var(--color-on-surface-variant)}
+.page-head-name{letter-spacing:-.01em}
+.section-head{margin:28px 0 var(--sp-3)}
+.section-title{font-size:.95em;color:var(--color-primary)}
+.row,.layer>summary{border-radius:var(--radius-md);padding:13px var(--sp-4);transition:background var(--ease),border-color var(--ease),transform var(--ease),box-shadow var(--ease)}
+.row:not(.is-off):hover,.layer>summary:hover{transform:none}
+.av{flex-shrink:0;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--color-primary-subtle);color:var(--color-primary);font-family:var(--font-main);font-size:1.25em;font-weight:700}
+.list.grid .row-sub{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.path{counter-reset:s}.path .row{counter-increment:s}
+.path .row::before{content:counter(s);flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--color-primary);color:var(--color-on-primary);font-size:.8em;font-weight:600;display:flex;align-items:center;justify-content:center}
+.badge{padding:3px 10px}
+.badge[data-k="גמרא"]{background:color-mix(in srgb,var(--color-primary) 18%,transparent);color:var(--color-primary)}
+.badge[data-k="רמב״ם"]{background:color-mix(in srgb,var(--color-secondary) 18%,transparent);color:color-mix(in srgb,var(--color-secondary) 80%,var(--color-on-surface))}
+.badge[data-k="טור"]{background:color-mix(in srgb,var(--color-tertiary) 18%,transparent);color:color-mix(in srgb,var(--color-tertiary) 80%,var(--color-on-surface))}
+.chip{padding:6px 16px}
+.bar{background:color-mix(in srgb,var(--color-surface) 94%,transparent);backdrop-filter:blur(8px)}
+.text{background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-lg);padding:var(--sp-5) 28px;line-height:2.05}
+.layer[open]>summary{border-inline-start:4px solid var(--color-primary)}
+.layer-body{padding:var(--sp-3) 0 var(--sp-1)}
+.it{background:var(--color-primary-tint);border-bottom:0;border-radius:var(--radius-md);padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-2)}
+.it .hd{display:block;width:fit-content;background:var(--color-primary-subtle);padding:1px 10px;border-radius:var(--radius-pill);margin-bottom:6px}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.content>*{animation:fi .25s ease both}
+@media (max-width:640px){.text{padding:var(--sp-4)}.card.hero{padding:var(--sp-4)}.av{width:36px;height:36px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lbl{display:block;font-family:var(--font-ui);font-size:.75em;font-weight:600;color:var(--color-primary);letter-spacing:.03em;margin-bottom:2px}
+.cta{margin:var(--sp-3) 0 var(--sp-2)}.meter{height:8px;border-radius:var(--radius-pill);background:var(--color-primary-subtle);overflow:hidden}
+.meter>span{display:block;height:100%;background:var(--color-primary);border-radius:var(--radius-pill);transition:width .4s}
+.cta-row{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-3)}.cta-txt{flex:1;font-weight:500}
+.row.done{background:var(--color-primary-tint)}.row.done .row-count{color:var(--color-primary);font-weight:600}.path .row-sub{white-space:normal}
+.hint{display:flex;gap:var(--sp-2);align-items:flex-start;padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-3);border-radius:var(--radius-md);background:var(--color-primary-tint);color:var(--color-on-surface-variant);font-size:.92em;line-height:1.6}
+.stepper{display:flex;align-items:center;gap:var(--sp-2);flex:1;min-width:0}.dots{display:flex;gap:7px;flex:1;justify-content:center;flex-wrap:nowrap}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--color-primary-edge);background:transparent;padding:0}
+.dot.done{background:var(--color-primary-edge)}.dot.cur{border-color:var(--color-primary);background:var(--color-primary);transform:scale(1.3)}
+.stlabel{font-size:.85em;color:var(--color-on-surface-variant);white-space:nowrap}.btn:disabled{opacity:.35;cursor:default}
+.note-in{width:100%;font-family:var(--font-main);font-size:1.05em;line-height:1.7;color:var(--color-on-surface);background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-md);padding:var(--sp-3) var(--sp-4);resize:vertical}
+.note-in:focus{outline:0;border-color:var(--color-primary);box-shadow:0 0 0 2px var(--color-primary-subtle)}
+.foot{margin-top:var(--sp-5)}.foot-row{display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-3);flex-wrap:wrap}.grow{flex:1}.btn.big{padding:10px 22px;font-size:1em}
+.more{margin-top:var(--sp-5)}.more>summary{display:flex;align-items:center;gap:var(--sp-3);padding:11px var(--sp-4);border:1px dashed var(--color-line);border-radius:var(--radius-md);cursor:pointer;list-style:none}
+.more>summary::-webkit-details-marker{display:none}.more[open]>summary .chev{transform:rotate(-90deg)}.more-body{padding-top:var(--sp-3)}
+.seg{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;margin:0 0 var(--sp-3)}
+.seg .grow{flex:1}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+.pane{position:relative;flex:1;min-height:0;overflow-y:auto;background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-lg);padding:var(--sp-3) var(--sp-4);font-family:var(--font-main);font-size:calc(var(--reading-size) * var(--scale) + var(--base,0px) + var(--pd,0)*1px);line-height:1.95;overscroll-behavior:contain}
+.pane p{margin-bottom:.7em}
+.pane .it{padding:var(--sp-2) var(--sp-3);margin-bottom:var(--sp-2);font-size:inherit;font-family:inherit}
+.pane:not([data-main]){font-family:var(--font-comm);font-size:calc(var(--comm-size) * var(--scale) + var(--base,0px) + var(--pd,0)*1px)}
+.pane p[data-line],.pane .it[data-src]{cursor:pointer;border-radius:var(--radius-sm);transition:background .15s}.pane p[data-line]{padding:2px 6px;margin-inline:-6px}.pane .act,.pane .it.act{background:var(--color-primary-subtle)}
+.pane-h{font-family:var(--font-ui);font-size:.72em;font-weight:600;color:var(--color-primary);margin-bottom:var(--sp-2)}
+@media (max-width:640px){.split{grid-template-columns:1fr!important}.pbox,body.fsm .pbox{height:46vh}}
+.split[data-n="3"] .pane,.split[data-n="4"] .pane{--base:-2px}
+.pbox{display:flex;flex-direction:column;min-width:0;height:max(380px,calc(100vh - 250px))}
+body.fsm .pbox{height:calc(100vh - 86px)}
+.phead{display:flex;align-items:center;gap:2px;padding:0 var(--sp-2) 4px}
+.phl{flex:1;font-family:var(--font-ui);font-size:.8em;font-weight:600;color:var(--color-primary)}
+.pfb{border:0;background:transparent;color:var(--color-on-surface-variant);padding:2px 8px;border-radius:var(--radius-sm);font-size:.8em}.pfb:hover{background:var(--color-primary-subtle)}
+.content.wide>*{max-width:none}
+body.fsm .topbar,body.fsm .page-head,body.fsm .hint{display:none}
+body.fsm .content{padding:var(--sp-2)}
+
+/* ===== התאמה למדריך העיצוב של אוצריא: סרגל קבוע, כפתורים, שדות ===== */
+.topbar{flex-wrap:nowrap;gap:10px;height:56px;padding:0 16px;border-bottom:0;background:var(--color-surface-container-high)}
+.topbar .titles{line-height:1.25;flex:0 1 auto;max-width:42%}
+.topbar h1{font-size:16px;font-weight:600;color:var(--color-on-surface)}
+.topbar .crumbs{font-size:12px}
+.search{flex:1 1 120px;min-width:0;max-width:360px;height:36px;border:1.5px solid var(--color-outline);border-radius:var(--radius-sm)}
+.search input{font-size:.95em}
+.btn{background:var(--color-secondary-subtle);color:var(--color-on-surface);border:1px solid var(--color-outline);border-radius:var(--radius-sm);font-weight:600;font-size:.95em;transition:opacity .15s}
+.btn:hover,.btn:focus-visible{background:var(--color-secondary-subtle);opacity:.85}
+.btn.on{background:var(--color-primary);color:var(--color-on-primary);border-color:var(--color-primary)}
+.btn.on:hover,.btn.on:focus-visible{background:var(--color-primary);opacity:.88}
+.btn:disabled{opacity:.45}
+.form input,.form textarea,.note-in{border:1.5px solid var(--color-outline);border-radius:var(--radius-sm)}
+.row:hover,.row:focus-visible,.layer>summary:hover{background:color-mix(in srgb,var(--color-primary) 8%,transparent)}
+/* מרכוז עקבי: margin קצר עם 0 בצדדים מבטל את margin-inline:auto של ילדי התוכן */
+.content{min-width:0}
+.section-head{margin:28px auto var(--sp-3)}
+.cta{margin:var(--sp-3) auto var(--sp-2)}
+.seg{margin:0 auto var(--sp-3)}
+.list.grid .row-title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:600px){.topbar{height:44px;padding:0 10px;gap:6px}.topbar .crumbs{display:none}.topbar .titles{max-width:34%}}
+@media (max-width:480px){.dots{display:none}}
+
+/* ===== עיצוב ללומד: שער ספר, שדרת ספרים, אותיות עבריות ===== */
+.topbar .aa{font-size:14px;font-weight:700;letter-spacing:.02em}
+.pop{position:fixed;top:60px;left:12px;z-index:30;min-width:190px;display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3);background:var(--color-surface-container-highest);border:1px solid var(--color-outline);border-radius:var(--radius-md)}
+.pop-t{font-size:.85em;font-weight:600;color:var(--color-on-surface-variant)}
+.pop-r{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
+.pop-v{font-variant-numeric:tabular-nums;font-weight:600}
+.card.hero.cover{text-align:center;padding:var(--sp-5) var(--sp-4);outline:1px solid var(--color-primary-edge);outline-offset:-8px}
+.cover .orn{color:var(--color-primary);letter-spacing:.5em;font-size:.85em;opacity:.8}
+.cover h2{font-family:var(--font-main);font-size:2.2em;line-height:1.25;margin:var(--sp-1) 0 var(--sp-2)}
+.cover .verse{font-family:var(--font-main);font-size:1.3em;color:var(--color-on-surface)}
+.cover .verse small{display:block;margin-top:2px;font-family:var(--font-ui);font-size:.62em;color:var(--color-on-surface-variant)}
+.cover .sub{max-width:48ch;margin:var(--sp-3) auto 0;color:var(--color-on-surface-variant)}
+.how{max-width:62ch;margin:var(--sp-3) auto 0;font-size:.92em;color:var(--color-on-surface-variant);text-align:right}
+.how summary{cursor:pointer;text-align:center;color:var(--color-primary);font-weight:600}
+.how p{margin-top:var(--sp-2);line-height:1.7}
+.section-title::before{content:'❖';margin-inline-end:8px;font-size:.8em;opacity:.55}
+.list.grid .row{border-inline-start:4px solid var(--color-primary-edge)}
+.list.grid .row:hover,.list.grid .row:focus-visible{border-inline-start-color:var(--color-primary)}
+.row-title{font-family:var(--font-main);font-size:1.12em}
+.av{border-radius:var(--radius-md);font-size:1.3em}
+.path .row::before{content:counter(s,hebrew)}
+@media (max-width:600px){.pop{top:48px;left:8px}.cover h2{font-size:1.8em}body.is-home .topbar .titles{display:none}}
+
+/* ===== תוספות: סימנים, כרטיס המשך, שינון, סיכום, הדפסה ===== */
+.row-meta{display:block;margin-top:2px;font-size:.8em;font-weight:600;color:var(--color-primary)}
+.sima{margin-top:var(--sp-2);font-size:.92em;color:var(--color-on-surface-variant)}
+.sima b{color:var(--color-primary)}
+.hdate{font-size:.9em;font-weight:600;color:var(--color-primary);min-height:1.2em;margin-bottom:2px}
+.resume{display:flex;flex-direction:column;gap:2px;width:100%;text-align:right;padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-3);background:var(--color-primary-subtle);border:1px solid var(--color-primary-edge);border-radius:var(--radius-lg);color:inherit;transition:opacity .15s}
+.resume:hover,.resume:focus-visible{opacity:.88;outline:none}
+.resume-l{font-size:.8em;font-weight:600;color:var(--color-primary)}
+.resume-t{font-family:var(--font-main);font-size:1.3em;font-weight:700}
+.resume-s{font-size:.88em;color:var(--color-on-surface-variant)}
+.resume-go{margin-top:4px;font-weight:600;color:var(--color-primary)}
+.deckbar{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-3);font-size:.9em;color:var(--color-on-surface-variant)}
+.deckbar .meter{flex:1}
+.flash{padding:var(--sp-5) var(--sp-4);background:var(--color-primary-tint);border:1px solid var(--color-primary-edge);border-radius:var(--radius-lg);text-align:center}
+.flash-q{font-family:var(--font-main);font-size:1.9em;font-weight:700;margin-bottom:var(--sp-3)}
+.flash-p,.flash-a{max-width:52ch;margin:0 auto var(--sp-3);line-height:1.7;font-family:var(--font-main);font-size:1.15em}
+.flash-l{list-style:none;text-align:right;max-width:52ch;margin:var(--sp-3) auto;display:flex;flex-direction:column;gap:6px}
+.flash-n{margin-top:var(--sp-3);text-align:right;max-width:52ch;margin-inline:auto}
+.flash-btns{display:flex;justify-content:center;gap:var(--sp-2);flex-wrap:wrap;margin-top:var(--sp-4)}
+.sum-t{margin-bottom:var(--sp-4)}
+.sum-t h3{font-family:var(--font-main);font-size:1.3em;margin:0 0 var(--sp-2)}
+.sum-t h3 small{font-family:var(--font-ui);font-size:.6em;color:var(--color-on-surface-variant);font-weight:400}
+.sum-l{list-style:none;display:flex;flex-direction:column;gap:6px}
+.sum-m{color:var(--color-primary);font-weight:700}
+.sum-r{font-size:.8em;color:var(--color-primary)}
+.sum-n{margin:2px 0 0;padding-inline-start:var(--sp-4);white-space:pre-wrap;color:var(--color-on-surface-variant)}
+@media print{
+  .topbar,.pop,.noprint,.bar,.toast{display:none!important}
+  html,body{height:auto;overflow:visible}
+  .app{display:block;height:auto}.content{overflow:visible;padding:0}
+  .content>*{max-width:none}
+}
+
+.grp{margin:var(--sp-3) 0 2px;padding-inline-start:4px;font-size:.78em;font-weight:700;letter-spacing:.04em;color:var(--color-primary);opacity:.9}
+.path .row-sub{color:var(--color-on-surface-variant);line-height:1.5}
+.row.done .row-title{text-decoration:none}.row.done::after{content:'✓';color:var(--color-primary);font-weight:700}
+
+.cat{margin-top:var(--sp-3)}.cat>summary{display:flex;align-items:center;gap:var(--sp-2);cursor:pointer;list-style:none;padding:6px 0}
+.cat>summary::-webkit-details-marker{display:none}.cat>summary .chev{transition:transform var(--ease)}.cat[open]>summary .chev{transform:rotate(-90deg)}
+.cat>.list{margin-top:var(--sp-2)}.cat-h .section-title{font-size:1.02em}
+.mini{display:block;height:4px;margin-top:6px;border-radius:var(--radius-pill);background:var(--color-primary-subtle);overflow:hidden}
+.mini>span{display:block;height:100%;background:var(--color-primary);border-radius:var(--radius-pill)}
+.seg>span{color:var(--color-on-surface-variant)}
+.split .pbox{order:0}@media (max-width:640px){.split .mainbox{order:-1}}
+
+.split.daf{display:flex;flex-direction:column;gap:var(--sp-3)}
+.daf-top,.daf-bot{display:grid;gap:var(--sp-3);min-width:0}
+.split.daf .pbox{height:max(380px,calc(100vh - 250px))}
+.split.daf.hasbot .daf-top .pbox{height:max(300px,calc((100vh - 250px)*.62))}
+.split.daf.hasbot .daf-bot .pbox{height:max(170px,calc((100vh - 250px)*.4))}
+body.fsm .split.daf .pbox{height:calc(100vh - 86px)}
+body.fsm .split.daf.hasbot .daf-top .pbox{height:calc((100vh - 86px)*.62)}
+body.fsm .split.daf.hasbot .daf-bot .pbox{height:calc((100vh - 86px)*.36)}
+@media (max-width:640px){.daf-top,.daf-bot{grid-template-columns:1fr!important}.split.daf .pbox,body.fsm .split.daf .pbox,.split.daf.hasbot .pbox,body.fsm .split.daf.hasbot .pbox{height:46vh!important}.daf .mainbox{order:-1}}
+.pop{min-width:270px;max-height:calc(100vh - 80px);overflow-y:auto}.pop-r .btn{flex:1}.pop-hr{height:1px;background:var(--color-line);margin:2px 0}
+.content.wide .card.hero.cover{max-width:none}.content.wide .list.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+
+#sz{width:40px;height:40px;border-radius:12px;background:var(--color-surface-container-highest,rgba(120,90,50,.12));color:var(--color-on-surface);transition:background var(--ease),transform var(--ease),box-shadow var(--ease)}
+#sz:hover{background:var(--color-primary-subtle);box-shadow:0 1px 4px rgba(0,0,0,.12)}#sz .gear{width:22px;height:22px;transition:transform .35s ease}
+#sz:hover .gear,#sz.open .gear{transform:rotate(60deg)}#sz.open{background:var(--color-primary-subtle);color:var(--color-primary)}
+.pop{border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.2);padding:14px;gap:8px}
+.pop-t{font-size:.78em;font-weight:700;letter-spacing:.04em;color:var(--color-primary);margin-top:6px}
+.pop-r{display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px;background:var(--color-surface-container-high)}
+.pop-r .btn{border:0;border-radius:9px;background:transparent}.pop-r .btn.on{background:var(--color-primary);color:#fff}
+.pop-v{flex:1;text-align:center;font-weight:600}.pop-hint{font-size:.78em;color:var(--color-on-surface-variant);margin-top:4px}
+.btn.accent{background:var(--color-primary);color:#fff;border-color:var(--color-primary);font-weight:600;border-radius:var(--radius-pill);padding-inline:14px}
+.bypanel{margin:var(--sp-2) 0 var(--sp-3);padding:14px 16px;border:1px solid var(--color-line);border-radius:16px;background:var(--color-surface-container-high)}
+.bypanel h3{margin:0 0 2px;font-size:1.08em}.bypanel .sub{color:var(--color-on-surface-variant);font-size:.85em;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.chip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border-radius:12px;border:1px solid var(--color-line);background:rgba(255,255,255,.55);cursor:pointer;text-align:start;font:inherit;color:inherit}
+.chip small{color:var(--color-on-surface-variant);font-size:.78em;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip:hover{border-color:var(--color-primary);background:var(--color-primary-subtle)}
+.nonotes .row-sub{display:none}
+.byb{padding:2px 10px!important;border-radius:var(--radius-pill)!important;background:var(--color-primary)!important;color:#fff!important;font-size:.78em;font-weight:600;margin-inline-start:8px;width:auto!important}.chip.cur{border-color:var(--color-primary);background:var(--color-primary-subtle)}
+.itg{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px}.itgl{font-size:.74em;color:var(--color-on-surface-variant)}
+.chip.mini{flex-direction:row;padding:2px 9px;font-size:.78em;border-radius:var(--radius-pill);gap:0}
+.autotag{font-style:normal;font-size:.68em;color:var(--color-primary);margin-top:2px}
+.autob{display:inline-block;margin-top:4px;padding:1px 9px;border-radius:var(--radius-pill);background:var(--color-primary-subtle);color:var(--color-primary);font-size:.75em;font-weight:600}
+.pop-in{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid var(--color-line);background:var(--color-surface-container-high);color:inherit;font:inherit;direction:ltr;text-align:left}
+.ai-out{white-space:pre-wrap;line-height:1.75;margin-top:10px;user-select:text}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="topbar">
+  <button class="icon-btn" id="back" type="button" title="חזרה" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg></button>
+  <span class="titles"><span class="crumbs" id="crumbs"></span><h1 id="title">איסור והיתר</h1></span>
+  <div class="search" role="search">
+   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.4 15.4L20 20"/></svg>
+   <input id="qi" type="search" autofocus placeholder="חפש נושא או מראה מקום: נותן טעם · חולין קה · סימן פט" aria-label="חיפוש נושא" autocomplete="off">
+   <button class="icon-btn" id="qc" type="button" title="ניקוי" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6.8 6.8l10.4 10.4M17.2 6.8L6.8 17.2"/></svg></button>
+  </div>
+  <button class="icon-btn" id="sz" type="button" title="הגדרות" aria-label="הגדרות"><svg class="icon gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+ </header>
+ <div class="pop" id="szp" hidden role="dialog" aria-label="הגדרות"><div class="pop-t">גודל כתב</div><div class="pop-r"><button class="btn" type="button" data-sz="-1" title="הקטן">א−</button><span class="pop-v" id="szv">100%</span><button class="btn" type="button" data-sz="1" title="הגדל">א+</button></div><button class="link-btn" type="button" data-sz="0">איפוס לגודל רגיל</button>
+ <div class="pop-t">רוחב התצוגה</div><div class="pop-r"><button class="btn" type="button" data-wd="1">מלא</button><button class="btn" type="button" data-wd="0">ממורכז</button></div>
+ <div class="pop-t">תצוגת הלימוד</div><div class="pop-r"><button class="btn" type="button" data-sp="1">מקבילה</button><button class="btn" type="button" data-sp="0">רגילה</button></div>
+ <div class="pop-r"><button class="btn" type="button" data-lay="daf">צורת הדף</button><button class="btn" type="button" data-lay="col">עמודות</button></div>
+ <div class="pop-t">הערות הסוגיה במסלול</div><div class="pop-r"><button class="btn" type="button" data-nt="1">הצג</button><button class="btn" type="button" data-nt="0">הסתר</button></div>
+ 
+ <div class="pop-hr"></div><button class="btn" type="button" id="diag">בדיקת חיבור</button><button class="link-btn" type="button" data-reset="1">איפוס כל ההגדרות</button><div class="pop-hint">במסלול הלימוד: החצים במקלדת עוברים בין השלבים</div></div>
+ <main class="content" id="content"></main>
+</div>
+
+<script>
+/* ===== הגדרת מקורות. ספר: q=שאילתות חיפוש, must=מילים חובה בשם. ref=נתיב בתוכן העניינים בלשון הספר: 'סימן פז', 'דף קיג.', 'פרק ט'. ===== */
+const fmtG=n=>!n?n:n.length===1?n+'׳':n.slice(0,-1)+'״'+n.slice(-1);
+const TURB={id:380,from:1409,fromText:'יורה דעה',more:['טור','ארבעה טורים','יורה דעה'],q:['טור, יורה דעה','טור יורה דעה','ארבעה טורים, יורה דעה','ארבעה טורים יורה דעה'],must:['טור','יורה דעה']};
+const SAB={q:['שולחן ערוך, יורה דעה','שולחן ערוך יורה דעה'],must:['שולחן ערוך','יורה דעה']};
+const RMB={q:['הלכות מאכלות אסורות','משנה תורה, הלכות מאכלות אסורות'],must:['מאכלות','אסורות']};
+const gem=(b,d,w)=>({w,k:'גמרא',l:b+' דף '+d,b:{q:[b],must:[b]},ref:['דף '+d+'.'],to:['דף '+d+':']});
+const tur=(n,w)=>({w,k:'טור',o:'טור יורה דעה סימן '+n,l:'טור יורה דעה סימן '+fmtG(n),b:TURB,ref:['סימן '+n]});
+const sa=(n,w)=>({w,k:'שו״ע',o:'שולחן ערוך יורה דעה סימן '+n,l:'שולחן ערוך יורה דעה סימן '+fmtG(n),b:SAB,ref:['סימן '+n]});
+const rmb=(l,w)=>({w,k:'רמב״ם',o:'הלכות מאכלות אסורות פרק '+l,l:'הלכות מאכלות אסורות פרק '+fmtG(l),b:RMB,ref:['הלכות מאכלות אסורות','פרק '+l]});
+const TOPICS=[
+{n:'בשר בחלב',k:'חלב בשר לא תבשל גדי בחלב אמו בישול הנאה אכילה חלבי בשרי',s:'איסור בישול, אכילה והנאה מתערובת בשר וחלב, הנלמד משלוש הפעמים של "לא תבשל גדי בחלב אמו".',rel:['בשר עוף בחלב','המתנה בין בשר לחלב','תערובת ובטול ברוב','הכשרת כלים והגעלה','נותן טעם בר נותן טעם'],src:[gem('חולין','קיג'),gem('חולין','קד'),rmb('ט'),tur('פז'),sa('פז')]},
+{n:'בשר עוף בחלב',k:'עוף בחלב מדרבנן גבינה על השולחן',s:'עוף בחלב אסור מדרבנן בלבד, והדיון בסוגיה הוא על גדר האיסור והיקפו.',rel:['בשר בחלב','המתנה בין בשר לחלב'],src:[gem('חולין','קד'),tur('פז'),sa('פז')]},
+{n:'המתנה בין בשר לחלב',k:'המתנה שש שעות שעות בין בשר לחלב מרי בר רחל הפסק',s:'כמה זמן ממתינים בין אכילת בשר לאכילת חלב, ומה גדר ההפסק.',rel:['בשר בחלב','הכשרת כלים והגעלה'],src:[gem('חולין','קה'),tur('פט'),sa('פט')]},
+{n:'נותן טעם בר נותן טעם',k:'נט״ב נטב״נ טעם של טעם קדירה שבישלו בה בשר אחר',s:'האם איסור שעבר טעמו דרך כלי ראשון לתבשיל שני נאסר, כשהטעם עבר פעמיים.',rel:['טעם כעיקר ובליעה','הכשרת כלים והגעלה','בשר בחלב','ספק ספיקא'],src:[gem('פסחים','ל'),gem('עבודה זרה','לח'),tur('צה'),sa('צה')]},
+{n:'טעם כעיקר ובליעה',k:'טעם כעיקר בליעה פליטה נותן טעם דאורייתא דרבנן איסור מבליע',s:'האם טעם האיסור שנבלע בכלי או במאכל נחשב כאיסור עצמו, ובאיזו מידה.',rel:['הכשרת כלים והגעלה','נותן טעם בר נותן טעם','תערובת ובטול ברוב'],src:[gem('זבחים','עח'),gem('עבודה זרה','סז'),tur('צח'),sa('צח')]},
+{n:'הכשרת כלים והגעלה',k:'הגעלה ליבון מילוי ועירוי כלים כלי בשר כלי חלב כלי חרס טבילת כלים',s:'הדרכים להכשיר כלי שבלע איסור: הגעלה, ליבון, מילוי ועירוי, ומה מתאים לכל סוג כלי.',rel:['טעם כעיקר ובליעה','גיעולי נכרים','בשר בחלב'],src:[gem('עבודה זרה','עה'),gem('פסחים','ל'),tur('קכא'),sa('קכא')]},
+{n:'גיעולי נכרים',k:'גיעולי נכרים כלי מדיין הגעלה מדין קנית כלים מנכרי',s:'הלכות כלים שנקנו מנכרי והדין המקורי שנלמד ממלחמת מדיין.',rel:['הכשרת כלים והגעלה','טעם כעיקר ובליעה'],src:[gem('עבודה זרה','עה'),tur('קכב'),sa('קכב')]},
+{n:'תערובת ובטול ברוב',k:'ביטול ברוב ששים בטול מין במינו שלא במינו תערובת יבש ביבש לח בלח',s:'מתי איסור שנתערב מתבטל: ברוב, בששים, ובמה תלוי ההבדל בין מין במינו למין בשאינו מינו.',rel:['חתיכה עצמה נעשית נבילה','אין מבטלין איסור לכתחילה','דבר שיש לו מתירין','טעם כעיקר ובליעה','ספק ספיקא','בשר בחלב'],src:[gem('חולין','צז'),gem('חולין','צח'),tur('צח'),sa('צח'),tur('קט'),sa('קט')]},
+{n:'חתיכה עצמה נעשית נבילה',k:'חע״נ חתיכה נעשית נבילה חתיכה של איסור אינה בטלה דבר שיש לו מתירין',s:'חתיכה שהיא עצמה איסור אינה מתבטלת כתערובת רגילה, אלא נחשבת כנבילה בפני עצמה.',rel:['תערובת ובטול ברוב','ספק ספיקא'],src:[gem('חולין','ק'),tur('צב'),sa('צב')]},
+{n:'ספק ספיקא',k:'ספק ספיקא ספיקות ספק איסור להקל',s:'כלל ההכרעה בשני ספקות: מתי מקילים וכיצד מונים את הספקות.',rel:['תערובת ובטול ברוב','חתיכה עצמה נעשית נבילה','נותן טעם בר נותן טעם'],src:[gem('חולין','ט'),tur('קי'),sa('קי')]},
+{n:'יין נסך',k:'סתם יינם יין נסך מגע נכרי ניסוך יין נכרים תערובת יין',s:'איסור יין שנגע בו נכרי או שנוסך לעבודה זרה, והשלכותיו על תערובת.',rel:['תערובת ובטול ברוב','גבינת נכרים','בישול ופת נכרים'],src:[gem('עבודה זרה','נו'),tur('קכג'),sa('קכג')]},
+{n:'גבינת נכרים',k:'גבינת נכרים גבינת עכו״ם גבינות גיבון חלב נכרי חלב שחלבו נכרי חלב עכו״ם',s:'איסור גבינה שנעשתה בידי נכרי, וגם דין חלב שנחלב שלא בפיקוח.',rel:['בישול ופת נכרים','יין נסך'],src:[gem('עבודה זרה','לה'),tur('קטו'),sa('קטו')]},
+{n:'בישול ופת נכרים',k:'בישולי עכו״ם פת עכו״ם פת פלטר בישול נכרים גזירת חתנות',s:'הגזירה על מאכלים שבישל נכרי ועל פת שאפה, והחילוקים בין מאכלים.',rel:['גבינת נכרים','יין נסך'],src:[gem('עבודה זרה','לה'),tur('קיב'),sa('קיב'),tur('קיג'),sa('קיג')]},
+{n:'דם והדחה ומליחה',k:'מליחה הדחה דם כשרות בשר הכשרת בשר דם איסור כרת',s:'איסור דם והדרך להסירו מהבשר: הדחה, מליחה ושטיפה.',rel:['בשר בחלב'],src:[gem('כריתות','כא'),tur('סז'),sa('סז'),tur('סט'),sa('סט')]},
+{n:'אין מבטלין איסור לכתחילה',k:'ביטול לכתחילה מבטל איסור לכתחילה אין מבטלין איסור לכתחילה הוספת היתר',s:'האם מותר לבטל איסור בכוונה, כלומר להוסיף היתר כדי שהאיסור יתבטל, ומה הדין בשוגג ובמזיד.',rel:['תערובת ובטול ברוב','דבר שיש לו מתירין'],src:[gem('עבודה זרה','עג'),tur('צט'),sa('צט')]},
+{n:'דבר שיש לו מתירין',k:'דבר שיש לו מתירין דשלמ״ל אינו בטל דבר שיש לו מתירים',s:'דבר איסור שיש לו זמן היתר אינו מתבטל בתערובת, ומה נחשב לענין זה.',rel:['אין מבטלין איסור לכתחילה','תערובת ובטול ברוב'],src:[gem('ביצה','ג'),tur('קב'),sa('קב')]},
+{n:'כבוש כמבושל',k:'כבוש כמבושל כבישה שלוק תבשיל חומץ מלח בליעה',s:'האם כבישה בנוזל חריף נחשבת כבישול לענין העברת טעם איסור.',rel:['טעם כעיקר ובליעה','נותן טעם בר נותן טעם'],src:[tur('קה'),sa('קה')]},
+{n:'כבד',k:'כבד כבד צלייה כבד אינו נמלח כבד נצלה דם כבד',s:'הכבד מלא דם ולכן אינו מותר במליחה בלבד: דיני צלייתו ובישולו.',rel:['דם והדחה ומליחה','גיד הנשה'],src:[gem('פסחים','עד'),tur('עג'),sa('עג')]},
+{n:'טבילת כלים',k:'טבילת כלים טבילה כלי מתכת כלי זכוכית כלים מנכרי הטבלת כלים',s:'כלי סעודה שנקנו מנכרי טעונים טבילה: אילו כלים, באיזה אופן, ובמה תלוי החיוב.',rel:['גיעולי נכרים','הכשרת כלים והגעלה'],src:[gem('עבודה זרה','עה'),tur('קכ'),sa('קכ')]},
+{n:'גיד הנשה',k:'גיד הנשה ניקור בשר נשה ניקור גיד',s:'איסור אכילת גיד הנשה, דיני הניקור ותערובתו.',rel:['תערובת ובטול ברוב','דם והדחה ומליחה'],src:[gem('חולין','פט'),tur('סה'),sa('סה')]}
+];
+
+/* ===== הערות סוגיה ומקורות נוספים (הוספה בגרסה 1.14) ===== */
+const NOTE={ // 'נושא|תווית מקור' -> איזו סוגיה / מה עוסק בה הסימן
+'בשר בחלב|חולין קיג':'סוגיית איסור בשר בחלב ומקורו','בשר בחלב|חולין קד':'עוף בחלב — האם נכלל באיסור התורה',
+'בשר בחלב|חולין קטו':'״שלוש פעמים״ — אכילה, הנאה ובישול',
+'בשר בחלב|טור יורה דעה סימן פז':'עיקר דיני בשר בחלב','בשר בחלב|שולחן ערוך יורה דעה סימן פז':'עיקר דיני בשר בחלב',
+'המתנה בין בשר לחלב|טור יורה דעה סימן פט':'דין המתנה והפסק בין בשר לחלב','המתנה בין בשר לחלב|שולחן ערוך יורה דעה סימן פט':'דין המתנה והפסק בין בשר לחלב',
+'תערובת ובטול ברוב|טור יורה דעה סימן צח':'ביטול בששים וטעם כעיקר','תערובת ובטול ברוב|שולחן ערוך יורה דעה סימן צח':'ביטול בששים וטעם כעיקר',
+'תערובת ובטול ברוב|טור יורה דעה סימן קט':'ביטול ברוב ומין בשאינו מינו','תערובת ובטול ברוב|שולחן ערוך יורה דעה סימן קט':'ביטול ברוב ומין בשאינו מינו',
+'בישול ופת נכרים|טור יורה דעה סימן קיב':'בישולי נכרים','בישול ופת נכרים|שולחן ערוך יורה דעה סימן קיב':'בישולי נכרים',
+'בישול ופת נכרים|טור יורה דעה סימן קיג':'פת נכרים','בישול ופת נכרים|שולחן ערוך יורה דעה סימן קיג':'פת נכרים',
+'דם והדחה ומליחה|טור יורה דעה סימן סז':'איסור דם ודיניו','דם והדחה ומליחה|שולחן ערוך יורה דעה סימן סז':'איסור דם ודיניו',
+'דם והדחה ומליחה|טור יורה דעה סימן סט':'דיני מליחה והדחה','דם והדחה ומליחה|שולחן ערוך יורה דעה סימן סט':'דיני מליחה והדחה'
+};
+const EXTRA={ // סוגיות נוספות: נושא -> [מקור, אחרי איזה מקור להכניס]
+'יין נסך':[[()=>gem('עבודה זרה','עג','יין נסך שנפל לתערובת — ביטול'),'גמרא']]
+};
+/* לפי הבית יוסף (טור יו״ד סי׳ פח): הוא מביא את משנת ר״פ ״כל הבשר״ (קג:) ואת המשנה שאחריה ״באיזה שולחן״ (קד:) */
+{const ot=TOPICS.find(t=>t.n==='בשר עוף בחלב');
+ if(ot&&!ot.src.some(x=>x.l==='חולין דף קג')){
+  ot.src.unshift(gem('חולין','קג','ר״פ ״כל הבשר״ — בשר חיה ועוף: בישול והעלאה לשולחן'));
+  const k=ot.src.find(x=>x.l==='חולין דף קד');if(k)k.w='המשנה שאחריה — באיזה שולחן נאסרה ההעלאה';
+  ot.src.push(tur('פח','איסור העלאת בשר עם גבינה על שולחן אחד'),sa('פח','איסור העלאת בשר עם גבינה על שולחן אחד'));}
+ const mt=TOPICS.find(t=>t.n==='המתנה בין בשר לחלב'),g5=mt&&mt.src.find(x=>x.l==='חולין דף קה');
+ if(g5)g5.w='המתנה והפסק בין בשר לגבינה; ״אמצעיים רשות״ (ועיין ב״י או״ח סי׳ קעג)';}
+TOPICS.forEach(t=>{
+  (EXTRA[t.n]||[]).forEach(([mk])=>{const x=mk();if(!t.src.some(y=>y.l===x.l)){let j=t.src.map(y=>y.k).lastIndexOf('גמרא');t.src.splice(j+1,0,x);}});
+  t.src.forEach(x=>{if(!x.w){const v=NOTE[t.n+'|'+(x.o||x.l)]||NOTE[t.n+'|'+x.l];if(v)x.w=v;}});
+});
+
+/* ===== שכבת אוצריא ===== */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function rpc(method,args){
+  if(!window.Otzaria||!window.Otzaria.call) return null;
+  for(let i=0;i<4;i++){
+    try{
+      const r=await window.Otzaria.call(method,args||{});
+      if(r&&r.success) return r.data===undefined?true:r.data;
+      if(!/rate/i.test(JSON.stringify((r&&(r.err||r.error))||''))) return null;
+    }catch(e){ if(!/rate/i.test(String(e&&(e.code||e.message)))) return null; }
+    await wait(150*(i+1)*(i+1));
+  }
+  return null;
+}
+const N=s=>(s||'').replace(/[\u0591-\u05C7]/g,'').replace(/[״"׳'`]/g,'').replace(/\s+/g,' ').trim();
+const txt=h=>{const t=String(h==null?'':h).replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div)>/gi,'\n');return (new DOMParser().parseFromString(t,'text/html').body.textContent||'').trim();};
+const bookCache={},tocCache={},srcCache={};
+const bookTrace={};
+async function findBook(def){
+  const key=def.q.join('|');if(bookCache[key])return bookCache[key];
+  const trace=[];
+  if(def.id){
+    const r0=await rpc('library.resolveBooks',{items:[{id:def.id,type:'text'}]}),arr=Array.isArray(r0)?r0:(r0&&r0.items)||[],b0=arr[0];
+    trace.push('לפי מספר '+def.id+': '+(b0?(b0.bookId||b0.title):'לא נפתר'));
+    if(b0)return bookCache[key]={title:b0.bookId||b0.title,id:def.id};
+  }
+  const bad=/ על |בית יוסף|בית חדש|דרישה|פרישה|טורי זהב|שפתי כהן|באר היטב|פתחי תשובה/;
+  for(const q of def.q.concat(def.more||[])){
+    const d=await rpc('library.findBooks',{query:q,limit:30}),list=Array.isArray(d)?d:[];
+    trace.push('"'+q+'" → '+(list.slice(0,4).map(b=>b.bookId||b.title).join(' | ')||'אין תוצאות'));
+    const t=b=>N(b.bookId||b.title),all=b=>N(JSON.stringify(b));
+    let pick=list.filter(b=>t(b)===N(q));
+    if(!pick.length&&def.must)pick=list.filter(b=>def.must.every(w=>all(b).includes(N(w)))&&!bad.test(t(b)));
+    if(pick.length){pick.sort((a,b)=>(/בבלי/.test(JSON.stringify(b))?1:0)-(/בבלי/.test(JSON.stringify(a))?1:0));return bookCache[key]={title:pick[0].bookId||pick[0].title};}
+  }
+  bookTrace[key]=trace.join(' ; ');return null;
+}
+const tokz=x=>N(x).split(/[\s:.,;\-–—]+/).filter(Boolean);
+const tmatch=(text,seg)=>{
+  const t=N(text),q=N(seg);
+  if(t===q||t.startsWith(q+' ')||t.startsWith(q+'-'))return true;
+  if(/[.:]$/.test(q))return false;
+  const tt=tokz(t),ss=tokz(q);if(!ss.length||!tt.length)return false;
+  if(ss[0]==='סימן'&&ss.length===2&&tt[0]===ss[1])return true;
+  return tt.length>=ss.length&&ss.every((w,n)=>tt[n]===w);
+};
+async function fromIdx(book,def){
+  if(!def||(!def.from&&!def.fromText))return 0;
+  const toc=tocCache[book.title]||(tocCache[book.title]=(await rpc('library.getBookToc',{bookId:book.title}))||[]);
+  if(def.fromText){const h=toc.find(x=>N(x.text)===N(def.fromText));if(h&&h.index>0)return h.index;}
+  return def.from||0;
+}
+async function locate(book,path,toPath,minIdx){
+  const toc=tocCache[book.title]||(tocCache[book.title]=(await rpc('library.getBookToc',{bookId:book.title}))||[]);
+  const find=p=>{let lo=0,hi=toc.length,r=null;if(minIdx){while(lo<hi&&toc[lo].index<minIdx)lo++;}
+    for(const seg of p){let f=-1;for(let i=lo;i<hi;i++)if(tmatch(toc[i].text,seg)){f=i;break;}
+      if(f<0)return null;const lv=toc[f].level;let e=f+1;while(e<toc.length&&toc[e].level>lv)e++;r={i:f,e};lo=f+1;hi=e;}
+    return r;};
+  const a=find(path);if(!a)return null;
+  const nextIdx=r=>r.e<toc.length?toc[r.e].index-1:toc[r.i].index+60;
+  let end=nextIdx(a);
+  if(toPath){const b=find(toPath);if(b)end=nextIdx(b);}
+  return {start:toc[a.i].index,end:Math.min(end,toc[a.i].index+299)};
+}
+const tocSample=book=>{const t=tocCache[book.title]||[];return '"'+book.title+'" · '+t.length+' פריטים בתוכן העניינים'+(t.length?' · לדוגמה: '+t.slice(0,3).map(x=>x.text).join(' | ')+' … '+t.slice(-1).map(x=>x.text).join(''):'');};
+async function locateByIndex(book,idx){
+  const toc=tocCache[book.title]||(tocCache[book.title]=(await rpc('library.getBookToc',{bookId:book.title}))||[]);
+  let f=-1;for(let i=0;i<toc.length;i++){if(toc[i].index<=idx)f=i;else break;}
+  if(f<0)return {start:idx,end:idx+40};
+  const lv=toc[f].level;let e=f+1;while(e<toc.length&&toc[e].level>lv)e++;
+  return {start:toc[f].index,end:Math.min(e<toc.length?toc[e].index-1:idx+60,toc[f].index+299)};
+}
+const OKT={B:1,STRONG:1,I:1,EM:1,SMALL:1,BIG:1,BR:1,U:1};
+function frag(html){
+  const doc=new DOMParser().parseFromString(String(html==null?'':html),'text/html'),out=document.createDocumentFragment();
+  const walk=(n,to)=>n.childNodes.forEach(c=>{
+    if(c.nodeType===3)to.appendChild(document.createTextNode(c.textContent));
+    else if(c.nodeType===1){
+      if(c.tagName==='SCRIPT'||c.tagName==='STYLE')return;
+      if(OKT[c.tagName]){const e=document.createElement(c.tagName.toLowerCase());if(c.tagName!=='BR')walk(c,e);to.appendChild(e);}
+      else if(/^H[1-6]$/.test(c.tagName)){const e=document.createElement('strong');walk(c,e);to.appendChild(e);to.appendChild(document.createElement('br'));}
+      else walk(c,to);}});
+  walk(doc.body,out);return out;
+}
+async function contents(links){
+  const out=[];
+  for(let i=0;i<links.length;i+=25){
+    const part=links.slice(i,i+25),d=await rpc('library.getLinkContent',{links:part}),items=(d&&d.items)||[];
+    part.forEach((_,j)=>out.push(items[j]&&items[j].content!=null?String(items[j].content):null));
+  }
+  return out;
+}
+/* קורא מקור: טקסט ראשי + מפרשים + הפניות, הכול מהקישורים של אוצריא */
+async function loadSource(s){
+  const key=s.direct?'d'+s.direct.id+':'+s.direct.index:s.l;if(srcCache[key])return srcCache[key];
+  let book,loc;
+  if(s.direct){
+    const r=await rpc('library.resolveBooks',{items:[{id:s.direct.id,type:'text'}]}),b=Array.isArray(r)&&r[0];
+    if(!b)return {err:'הספר בקישור אינו נמצא בספרייה'};
+    book={title:b.bookId||b.title};loc=await locateByIndex(book,s.direct.index);
+  }else{
+    book=await findBook(s.b);if(!book)return {err:'הספר לא זוהה בספרייה',detail:'מה נבדק: '+(bookTrace[s.b.q.join('|')]||'—')};
+    const from=await fromIdx(book,s.b);
+    loc=await locate(book,s.ref,s.to,from);
+    if(!loc){
+      const last=s.ref[s.ref.length-1];
+      for(const q of [book.title+' '+last,book.title+', '+last]){
+        const rr=await rpc('library.resolveRef',{ref:q,limit:5}),h=Array.isArray(rr)&&rr.find(x=>x.index!=null&&(!from||x.index>=from)&&(x.id===book.id||N(x.bookId||x.title)===N(book.title)||N(x.bookId||x.title).includes(N(book.title))));
+        if(h){loc=await locateByIndex(book,h.index);break;}
+      }
+    }
+    if(!loc)return {err:'המקום לא נמצא בתוכן העניינים של הספר',book,detail:tocSample(book)+' · מחפש: '+s.ref.join(' › ')};
+  }
+  const ln=[];for(let a=loc.start;a<=loc.end;a+=12)ln.push({targetTitle:book.title,targetLine:a,targetLineEnd:Math.min(a+11,loc.end)});
+  const [mainArr,linkData]=await Promise.all([contents(ln.slice(0,25)),
+    (async()=>{const all=[];let trunc=false;for(let a=loc.start;a<=loc.end;a+=200){const d=await rpc('library.getLinks',{bookId:book.title,startLine:a,endLine:Math.min(a+199,loc.end)});if(d&&d.links)all.push(...d.links);if(d&&d.truncated)trunc=true;}return all;})()]);
+  const groups={},refs={};
+  linkData.forEach(l=>{const g=l.isCommentary?groups:refs;(g[l.targetTitle]=g[l.targetTitle]||[]).push(l);});
+  const sortL=a=>a.sort((x,y)=>x.sourceLine-y.sourceLine||x.targetLine-y.targetLine);
+  Object.values(groups).forEach(sortL);Object.values(refs).forEach(sortL);
+  return srcCache[key]={book,loc,main:mainArr.filter(x=>x).join('\n\n'),groups,refs};
+}
+/* סדר לשוניות: המפרשים שביקשת קודם, ואחריהם שאר האחרונים */
+const PRI=[['בית יוסף',/בית יוסף/],['ב״ח',/בית חדש|(^|\s)בח($|\s)/],['ט״ז',/טורי זהב|(^|\s)טז($|\s)/],['ש״ך',/שפתי כהן|(^|\s)שך($|\s)/],['פת״ש',/פתחי תשובה|(^|\s)פתש($|\s)/],['רש״י',/^רשי($|\s)|^פירוש רשי|^רש״י/],['תוספות',/^תוספות/],['הגהות הרמ״א',/הגהות הרמא|הגהות הרמ״א/]];
+function tabsFor(d){
+  const used=new Set(),tabs=[];
+  PRI.forEach(([lab,re])=>{const t=Object.keys(d.groups).find(t=>!used.has(t)&&re.test(N(t)));if(t){used.add(t);tabs.push({lab,title:t,n:d.groups[t].length});}});
+  const rest=Object.keys(d.groups).filter(t=>!used.has(t)).sort((a,b)=>d.groups[b].length-d.groups[a].length).map(t=>({lab:t,title:t,n:d.groups[t].length}));
+  return {tabs,rest};
+}
+
+/* ===== ממשק ===== */
+const $=id=>document.getElementById(id),content=$('content');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+const CH='<svg class="icon chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5L9 12l5.5 5.5"/></svg>';
+const SP='<span class="spin"></span>';
+let tt;function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const m=el('div','toast',t);document.body.appendChild(m);clearTimeout(tt);tt=setTimeout(()=>m.remove(),2200);}
+let _sv=null;
+function saveState(){clearTimeout(_sv);_sv=setTimeout(()=>{try{if(!(window.Otzaria&&window.Otzaria.call))return;const o={};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rt_')){try{o[k.slice(3)]=JSON.parse(localStorage.getItem(k));}catch(e){}}}
+  const r=window.Otzaria.call('storage.set',{key:'state',value:o});if(r&&r.catch)r.catch(()=>{});}catch(e){}},1000);}
+const LS={g(k,d){try{const v=localStorage.getItem('rt_'+k);return v?JSON.parse(v):d}catch(e){return d}},s(k,v){try{localStorage.setItem('rt_'+k,JSON.stringify(v))}catch(e){}saveState();}};
+async function stateSync(){
+  if(!(window.Otzaria&&window.Otzaria.call))return;
+  try{const r=await window.Otzaria.call('storage.get',{key:'state'}),saved=(r&&r.success&&r.data&&typeof r.data==='object')?r.data:{};let n=0;
+    for(const k in saved){if(localStorage.getItem('rt_'+k)==null&&saved[k]!=null){try{localStorage.setItem('rt_'+k,JSON.stringify(saved[k]));n++;}catch(e){}}}
+    saveState();
+    if(n){favs=LS.g('favs',[]);recent=LS.g('recent',[]);openL=LS.g('openL',[]);last=LS.g('last',null);mine=LS.g('mine',[]);bms=LS.g('bm',[]);
+      const sc=parseFloat(localStorage.getItem('rt_scale'));if(sc)document.documentElement.style.setProperty('--scale',sc);draw();toast('שוחזרו נתונים שמורים: סימניות, התקדמות והערות');}
+  }catch(e){}}
+let bms=LS.g('bm',[]);const bmKey=(t,x)=>t.n+'::'+x.l,isBm=(t,x)=>bms.includes(bmKey(t,x));
+let favs=LS.g('favs',[]),recent=LS.g('recent',[]),openL=LS.g('openL',[]),last=LS.g('last',null),mine=LS.g('mine',[]),curRef='',curSig='',editing=null;
+let dn=LS.g('done',{}),nts=LS.g('notes',{}),rv=LS.g('review',{});
+const sk=(t,i)=>t.n+'::'+t.src[i].l,isDone=(t,i)=>!!dn[sk(t,i)],doneN=t=>t.src.filter((_,i)=>isDone(t,i)).length;
+const nextStep=t=>{const i=t.src.findIndex((_,k)=>!isDone(t,k));return i<0?0:i;};
+const prog=t=>{const d=doneN(t);return d?'<span class="row-count">'+d+'/'+t.src.length+'</span>':'';};
+const stMark=(t,i)=>(isDone(t,i)?'✓':'')+(nts[sk(t,i)]?' ✎':'')+(rv[sk(t,i)]?' ⟲':'');
+const HINT={'גמרא':'המקור לדין. שים לב לשאלה שעליה הסוגיה עומדת ולתשובה שהיא מסיקה, ואחר כך קרא את רש״י ותוספות.','רמב״ם':'הדין בקצרה ובלשון ברורה. קרא כדי להבין מה ההלכה לפי הרמב״ם, בלי הדיון שמאחוריה.','טור':'סידור ההלכה לפי הראשונים. בית יוסף וב״ח מבררים את מקורות הדין ואת המחלוקות.','שו״ע':'ההלכה למעשה. הרמ״א מוסיף את מנהג אשכנז, והנושאי כלים מבארים ומכריעים.'};
+const hintHtml=x=>x.direct||!HINT[x.k]?'':'<div class="hint"><span>💡</span><span>'+esc(HINT[x.k])+'</span></div>';
+function ctaHtml(t){const n=t.src.length,d=doneN(t);if(!n)return '';const nx=nextStep(t);
+  return '<div class="cta"><div class="meter"><span style="width:'+Math.round(d/n*100)+'%"></span></div><div class="cta-row"><span class="cta-txt">'+(d===n?'סיימת את כל השלבים':d?'למדת '+d+' מתוך '+n+' שלבים':'מסלול של '+n+' שלבים')+'</span><button class="btn on" type="button" data-act="read" data-i="'+nx+'">'+(d===n?'חזרה מההתחלה':d?'המשך לשלב '+(nx+1):'התחל ללמוד')+'</button>'+(d?'<button class="link-btn" type="button" data-act="reset">אפס התקדמות</button>':'')+'</div></div>';}
+function stepperHtml(t,idx){const n=t.src.length;if(n<2)return '<div class="stepper"></div>';
+  return '<div class="stepper"><button class="btn" type="button" data-act="read" data-i="'+(idx-1)+'"'+(idx<1?' disabled':'')+' title="השלב הקודם">›</button><div class="dots">'+t.src.map((x,i)=>'<button class="dot'+(i===idx?' cur':isDone(t,i)?' done':'')+'" type="button" data-act="read" data-i="'+i+'" title="'+esc(short(x))+'" aria-label="'+esc(short(x))+'"></button>').join('')+'</div><span class="stlabel">שלב '+(idx+1)+' מתוך '+n+'</span><button class="btn" type="button" data-act="read" data-i="'+(idx+1)+'"'+(idx>=n-1?' disabled':'')+' title="השלב הבא">‹</button></div>';}
+function stepFooter(rb,t,idx){
+  if(t.src[idx].direct)return;const k=sk(t,idx),n=t.src.length,ft=el('div','foot');
+  ft.innerHTML='<div class="section-head"><span class="section-title">סיכום והערות שלי</span><span class="section-rule"></span></div><textarea class="note-in" id="nt" rows="3" placeholder="מה למדתי כאן? שאלות, חידושים, מה לחזור עליו…"></textarea>'
+   +'<div class="foot-row"><button class="btn'+(rv[k]?' on':'')+'" type="button" data-act="rv">'+(rv[k]?'⟲ מסומן לחזרה':'⟲ סמן לחזרה')+'</button><span class="grow"></span><button class="btn on big" type="button" data-act="fin">'+(idx<n-1?'סיימתי — לשלב הבא':'סיימתי את המסלול')+'</button></div>';
+  rb.appendChild(ft);const ta=ft.querySelector('#nt');ta.value=nts[k]||'';
+  ta.addEventListener('input',()=>{if(ta.value.trim())nts[k]=ta.value;else delete nts[k];LS.s('notes',nts);});}
+const byName=n=>TOPICS.find(t=>t.n===n);
+function parseSrc(x){x=(x||'').trim();if(!x)return null;
+  let m=/otzaria:\/\/open\/book\/(\d+)(?:\?(?:[^ ]*&)?index=(\d+))?/.exec(x);if(m)return {k:'קישור',l:'קישור מאוצריא',direct:{id:+m[1],index:+(m[2]||0)}};
+  const y=N(x);
+  if(m=/^גמרא (.+) ([א-ת]{1,4})$/.exec(y))return gem(m[1],m[2]);
+  if(m=/^טור (?:סימן )?([א-ת]{1,4})$/.exec(y))return tur(m[1]);
+  if(m=/^(?:שוע|שולחן ערוך) (?:סימן )?([א-ת]{1,4})$/.exec(y))return sa(m[1]);
+  if(m=/^רמבם (?:פרק )?([א-ת]{1,4})$/.exec(y))return rmb(m[1]);
+  return null;}
+const mkTopic=r=>({n:r.n,k:r.k||r.n,s:r.s||'נושא אישי',rel:[],src:r.lines.map(parseSrc).filter(Boolean),custom:true,lines:r.lines});
+const heb=n=>{let o='';[[400,'ת'],[300,'ש'],[200,'ר'],[100,'ק'],[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']].forEach(([v,c])=>{while(n>=v){o+=c;n-=v;}});return o.replace('יה','טו').replace('יו','טז');};
+const flat=o=>typeof o==='string'?o:(o&&typeof o==='object')?Object.values(o).map(flat).join(' '):String(o==null?'':o);
+function refMatch(text){
+  const T=N(text);if(!T)return [];const tk=new Set(tokz(T));(T.match(/\d+/g)||[]).forEach(d=>tk.add(heb(+d)));const out=[];
+  TOPICS.forEach(t=>{const hs=t.src.filter(s=>{if(s.direct||!s.b)return false;
+    const last=N(s.ref[s.ref.length-1]).replace(/^(דף|סימן|פרק) /,'').replace(/[.:]$/,'');
+    return tk.has(last)&&(s.b.must||s.b.q).every(w=>T.includes(N(w)));});
+    if(hs.length)out.push([t,hs]);});
+  return out.sort((a,b)=>b[1].length-a[1].length).slice(0,5);}
+let heDate='';
+async function loadDate(){
+  if(!heDate){const d=await rpc('calendar.getJewishDate',{});
+    if(d&&d.day&&d.monthName)heDate=fmtG(heb(d.day))+' ב'+d.monthName+' '+fmtG(heb(d.year%1000))+((d.holidays||[]).length?' · '+d.holidays.map(h=>h.text).join(' · '):'');}
+  const e=$('hdate');if(e&&heDate)e.textContent=heDate;
+}
+function resumeCard(){
+  if(!last)return '';const t=byName(last.n);if(!t||!t.src[last.i])return '';const x=t.src[last.i];
+  return '<button class="resume" type="button" data-act="resume" data-t="'+esc(t.n)+'" data-i="'+last.i+'"><span class="resume-l">המשך מאיפה שעצרת</span><span class="resume-t">'+esc(x.l)+'</span><span class="resume-s">'+esc(t.n)+' · '+doneN(t)+' מתוך '+t.src.length+' שלבים</span><span class="resume-go">המשך ללמוד ‹</span></button>';
+}
+function toolsHtml(){
+  const due=dueCount();
+  return head('כלי לימוד')+'<div class="list grid"><button class="row" type="button" data-act="cards"><span class="av">⟲</span><span class="row-body"><span class="row-title">שינון — קלפי חזרה</span><span class="row-sub">'+(due?due+' נושאים מחכים לחזרה':'חזור על היסודות של כל נושא')+'</span></span>'+CH+'</button><button class="row" type="button" data-act="summary"><span class="av">☰</span><span class="row-body"><span class="row-title">סיכום לימוד והערות</span><span class="row-sub">כל ההערות וההתקדמות שלך, להדפסה או ל-PDF</span></span>'+CH+'</button></div>';
+}
+function homeExtras(){
+  let h='';const m=refMatch(curRef);
+  if(m.length)h+=head('מהקריאה הנוכחית',m.length)+'<div class="list">'+m.map(([t,hs])=>topicRow(t,hs.map(short).join(' · '))).join('')+'</div>';
+  const rvs=Object.keys(rv).map(k=>{const j=k.indexOf('::'),t=byName(k.slice(0,j)),i=t?t.src.findIndex(x=>x.l===k.slice(j+2)):-1;return i>=0?[t,i]:null;}).filter(Boolean);
+  if(rvs.length)h+=head('לחזור על',rvs.length)+'<div class="list">'+rvs.map(([t,i])=>'<button class="row" type="button" data-act="resume" data-t="'+esc(t.n)+'" data-i="'+i+'"><span class="badge" data-k="'+t.src[i].k+'">'+t.src[i].k+'</span><span class="row-body"><span class="row-title">'+esc(t.src[i].l)+'</span><span class="row-sub">'+esc(t.n)+'</span></span>'+CH+'</button>').join('')+'</div>';
+  const bl=bms.map(k=>{const j=k.indexOf('::'),t=byName(k.slice(0,j)),i=t?t.src.findIndex(x=>x.l===k.slice(j+2)):-1;return i>=0?[t,i]:null;}).filter(Boolean);
+  if(bl.length)h+=head('סימניות',bl.length)+'<div class="list">'+bl.map(([t,i])=>'<button class="row" type="button" data-act="resume" data-t="'+esc(t.n)+'" data-i="'+i+'"><span class="badge" data-k="'+t.src[i].k+'">'+t.src[i].k+'</span><span class="row-body"><span class="row-title">'+esc(t.src[i].l)+'</span><span class="row-sub">'+esc(t.n)+'</span></span>'+CH+'</button>').join('')+'</div>';
+  const fv=favs.map(byName).filter(Boolean);
+  if(fv.length)h+=head('מועדפים',fv.length)+'<div class="list grid">'+fv.map(t=>topicRow(t)).join('')+'</div>';
+  const rc=recent.map(byName).filter(x=>x&&!favs.includes(x.n)).slice(0,4);
+  if(rc.length)h+=head('נפתחו לאחרונה')+'<div class="chips">'+rc.map(t=>'<button class="chip" type="button" data-act="topic" data-t="'+esc(t.n)+'">'+esc(t.n)+'</button>').join('')+'</div>';
+  return h;}
+function mineSection(){const ms=TOPICS.filter(t=>t.custom);
+  return head('הנושאים שלי',ms.length,'<button class="link-btn" type="button" data-act="add">＋ נושא חדש</button>')+(ms.length?'<div class="list grid">'+ms.map(t=>topicRow(t)).join('')+'</div>':'<p class="note">אפשר להוסיף נושאים משלך, עם מקורות לפי בחירתך.</p>');}
+function editTopic(t){editing=t;
+  content.innerHTML='<div class="page-head"><div class="page-head-text"><h2 class="page-head-name">'+(t?'עריכת נושא':'נושא חדש')+'</h2></div></div><div class="form">'
+  +'<label>שם הנושא<input id="ef-n" value="'+esc(t?t.n:'')+'"></label>'
+  +'<label>מילות חיפוש (אופציונלי)<input id="ef-k" value="'+esc(t?t.k:'')+'"></label>'
+  +'<label>תיאור קצר (אופציונלי)<input id="ef-s" value="'+esc(t?t.s:'')+'"></label>'
+  +'<label>מקורות — שורה לכל מקור<textarea id="ef-l" rows="7">'+esc(t?t.lines.join('\n'):'')+'</textarea></label>'
+  +'<p class="note" style="padding:0;text-align:right;font-size:.85em">פורמטים: <b>גמרא חולין קיג</b> · <b>טור סימן פז</b> · <b>שו״ע סימן פז</b> · <b>רמב״ם פרק ט</b> · או הדבקת קישור otzaria://open/book/…</p>'
+  +'<p class="note" id="ef-m" style="color:var(--color-error);padding:0;text-align:right"></p>'
+  +'<div class="form-actions"><button class="btn on" type="button" data-act="save">שמור</button><button class="btn" type="button" data-act="cancel">ביטול</button></div></div>';
+  $('ef-n').focus();}
+function saveTopic(){
+  const n=$('ef-n').value.trim(),k=$('ef-k').value.trim(),sm=$('ef-s').value.trim(),lines=$('ef-l').value.split('\n').map(x=>x.trim()).filter(Boolean),msg=$('ef-m'),bad=lines.filter(l=>!parseSrc(l));
+  if(!n){msg.textContent='חסר שם לנושא';return;}
+  if(TOPICS.some(t=>t.n===n&&t!==editing)){msg.textContent='כבר קיים נושא בשם הזה';return;}
+  if(bad.length){msg.textContent='שורות שלא הובנו: '+bad.join(' | ');return;}
+  const rec={n,k,s:sm,lines},nt=mkTopic(rec);
+  if(editing){const old=editing.n,i=mine.findIndex(x=>x.n===old),j=TOPICS.indexOf(editing);if(i>=0)mine[i]=rec;if(j>=0)TOPICS[j]=nt;
+    favs=favs.map(x=>x===old?n:x);recent=recent.map(x=>x===old?n:x);LS.s('favs',favs);LS.s('recent',recent);}
+  else{mine.push(rec);TOPICS.push(nt);}
+  LS.s('mine',mine);editing=null;stack=[{name:'home'}];view={name:'topic',t:nt};draw();}
+function delTopic(t){[dn,nts,rv].forEach(o=>Object.keys(o).filter(k=>k.startsWith(t.n+'::')).forEach(k=>delete o[k]));LS.s('done',dn);LS.s('notes',nts);LS.s('review',rv);mine=mine.filter(x=>x.n!==t.n);TOPICS.splice(TOPICS.indexOf(t),1);favs=favs.filter(x=>x!==t.n);recent=recent.filter(x=>x!==t.n);
+  LS.s('mine',mine);LS.s('favs',favs);LS.s('recent',recent);stack=[];view={name:'home'};draw();}
+async function renderLib(q){const my=rtok;
+  content.innerHTML='<div class="page-head"><div class="page-head-text"><h2 class="page-head-name">חיפוש ספר בספרייה</h2><div class="page-head-meta">'+esc(q)+'</div></div></div><div id="lb"><p class="note">מחפש'+SP+'</p></div>';
+  const d=await rpc('library.findBooks',{query:q,limit:30});if(my!==rtok)return;const l=Array.isArray(d)?d:[];
+  $('lb').innerHTML=l.length?'<div class="list">'+l.map(b=>{const n=b.bookId||b.title;return '<button class="row" type="button" data-act="book" data-b="'+esc(n)+'"><span class="row-body"><span class="row-title">'+esc(n)+'</span></span>'+CH+'</button>';}).join('')+'</div>':'<p class="note">לא נמצאו ספרים.</p>';}
+const CATS=[['בשר וחלב',['בשר בחלב','בשר עוף בחלב','המתנה בין בשר לחלב']],['טעם, תערובת וספק',['נותן טעם בר נותן טעם','טעם כעיקר ובליעה','תערובת ובטול ברוב','חתיכה עצמה נעשית נבילה','אין מבטלין איסור לכתחילה','דבר שיש לו מתירין','כבוש כמבושל','ספק ספיקא']],['כלים',['הכשרת כלים והגעלה','גיעולי נכרים','טבילת כלים']],['איסורי נכרים',['יין נסך','גבינת נכרים','בישול ופת נכרים']],['דם ומליחה',['דם והדחה ומליחה','כבד','גיד הנשה']]];
+const head=(name,count,extra)=>'<div class="section-head"><span class="section-title">'+esc(name)+'</span>'+(count!=null?'<span class="section-count">'+count+'</span>':'')+'<span class="section-rule"></span>'+(extra||'')+'</div>';
+const simOf=t=>{const a=[];t.src.forEach(x=>{if(x.k==='שו״ע'&&!x.direct){const n=x.ref[0].replace('סימן ','');if(!a.includes(n))a.push(n);}});return a;};
+const simaTxt=t=>{const a=simOf(t);return a.length?'סימן'+(a.length>1?'ים ':' ')+a.map(fmtG).join(', '):'';};
+const topicRow=(t,sub)=>'<button class="row" type="button" data-act="topic" data-t="'+esc(t.n)+'"><span class="av">'+esc(t.n[0])+'</span><span class="row-body"><span class="row-title">'+esc(t.n)+'</span><span class="row-sub">'+esc(sub||t.s)+'</span>'+'<span class="row-meta">'+t.src.length+' מקורות'+(simaTxt(t)?' · יו״ד '+simaTxt(t):'')+'</span>'+(doneN(t)?'<span class="mini"><span style="width:'+Math.round(doneN(t)/t.src.length*100)+'%"></span></span>':'')+'</span>'+prog(t)+CH+'</button>';
+const score=(t,q)=>{const nm=N(t.n),kw=N(t.k),qs=N(q);if(!qs)return 0;let s=0;if(nm===qs)s+=100;else if(nm.includes(qs))s+=60;if(kw.includes(qs))s+=40;qs.split(' ').filter(x=>x.length>1).forEach(w=>{if(nm.includes(w))s+=15;if(kw.includes(w))s+=10;});return s;};
+const refSearch=q=>{const T=N(q),tk=tokz(T);(T.match(/\d+/g)||[]).forEach(d=>tk.push(heb(+d)));if(!tk.length)return [];
+  const KW={'דף':'גמרא','סימן':'סימן','פרק':'רמב״ם','טור':'טור','שוע':'שו״ע','רמבם':'רמב״ם'},kinds=new Set(tk.map(w=>KW[w]).filter(Boolean));
+  const books=new Set();TOPICS.forEach(t=>t.src.forEach(x=>{if(x.k==='גמרא'&&x.b)books.add(x.b.must[0]);}));
+  const bm=[...books].filter(b=>T.includes(N(b))),out=[];
+  TOPICS.forEach(t=>{const hs=t.src.filter(x=>{if(x.direct||!x.b)return false;
+    const last=N(x.ref[x.ref.length-1]).replace(/^(דף|סימן|פרק) /,'').replace(/[.:]$/,'');if(!tk.includes(last))return false;
+    if(kinds.size&&!(kinds.has(x.k)||(kinds.has('סימן')&&(x.k==='טור'||x.k==='שו״ע'))))return false;
+    if(bm.length){if(x.k==='גמרא')return bm.includes(x.b.must[0]);if(!kinds.size)return false;}
+    return true;});if(hs.length)out.push([t,hs]);});
+  return out.sort((a,b)=>b[1].length-a[1].length).slice(0,8);};
+const short=s=>s.direct?'קישור':s.k==='גמרא'?s.l:s.k+' '+s.ref[s.ref.length-1];
+
+let view={name:'home'},stack=[],qv='',rtok=0,curData=null;
+function nav(v){stack.push(view);view=v;draw();}
+function back(){view=stack.pop()||{name:'home'};draw();}
+function crumbs(list){$('crumbs').innerHTML=list.map((c,i)=>(i?'<span class="crumb-sep">›</span>':'')+'<button class="crumb" type="button" data-go="'+i+'">'+esc(c[0])+'</button>').join('');
+  $('crumbs').querySelectorAll('.crumb').forEach(b=>b.onclick=()=>list[+b.dataset.go][1]());}
+document.body.classList.toggle('nonotes',!LS.g('notes',true));
+const applyWide=()=>{if(['home','topic','cards','summary','lib','diag'].includes(view.name))content.classList.toggle('wide',!!LS.g('wide',true));};
+function draw(){document.body.classList.remove('fsm');content.classList.remove('wide');applyWide();
+  rtok++;const home=view.name==='home';document.body.classList.toggle('is-home',home);
+  $('back').hidden=home;
+  if(home){$('title').textContent=qv.trim()?'תוצאות חיפוש':'איסור והיתר';crumbs([]);renderHome();}
+  else if(view.name==='topic'){recent=[view.t.n,...recent.filter(x=>x!==view.t.n)].slice(0,8);LS.s('recent',recent);$('title').textContent=view.t.n;crumbs([['נושאים',()=>{stack=[];view={name:'home'};draw();}]]);renderTopic(view.t);}
+  else if(view.name==='cards'){$('title').textContent='שינון';crumbs([['נושאים',()=>{stack=[];view={name:'home'};draw();}]]);renderCards();}
+  else if(view.name==='summary'){$('title').textContent='סיכום לימוד';crumbs([['נושאים',()=>{stack=[];view={name:'home'};draw();}]]);renderSummary();}
+  else if(view.name==='lib'){$('title').textContent='חיפוש בספרייה';crumbs([['נושאים',()=>{stack=[];view={name:'home'};draw();}]]);renderLib(view.q);}
+  else if(view.name==='diag'){$('title').textContent='בדיקת חיבור';crumbs([['נושאים',()=>{stack=[];view={name:'home'};draw();}]]);renderDiag();}
+  else{const t=view.t;if(!t.src[view.i].direct){last={n:t.n,i:view.i};LS.s('last',last);}$('title').textContent=short(t.src[view.i]);crumbs([['נושאים',()=>{stack=[];view={name:'home'};draw();}],[t.n,()=>{stack=[];view={name:'topic',t};draw();}]]);renderReader(t,view.i);}
+  content.scrollTop=0;
+}
+function renderHome(){
+  const q=qv.trim();let h='';
+  if(!q){
+    h+='<div class="card hero cover"><div class="hdate" id="hdate"></div><div class="orn">❖ ❖ ❖</div><h2>איסור והיתר</h2><p class="verse">והגית בו יומם ולילה<small>יהושע א׳, ח׳</small></p><p class="sub">בחר נושא, או כתוב אותו בשורת החיפוש, וקרא את המקורות לפי הסדר: מהגמרא ועד השולחן ערוך ונושאי כליו.</p><details class="how"><summary>איך משתמשים?</summary><p>לכל נושא יש מסלול לימוד: גמרא, רמב״ם, טור ושולחן ערוך, עם בית יוסף, ב״ח, ט״ז, ש״ך, פת״ש ואחרונים — הכול נקרא כאן בלי לצאת מהתוסף. אפשר גם להדביק קישור otzaria:// לכל מקום בספרייה, להוסיף נושא משלך, לכתוב הערות ולסמן מה למדת. גודל הכתב משתנה בכפתור Aa שבסרגל העליון.</p></details></div>';
+    h+=resumeCard()+toolsHtml()+homeExtras();const co=LS.g('catO',null);h+='<div class="seg noprint"><button class="link-btn" type="button" id="cat-o">פתח הכול</button><span>·</span><button class="link-btn" type="button" id="cat-c">קפל הכול</button></div>';
+    CATS.forEach(([c,names],ci)=>{const ts=names.map(byName).filter(Boolean),dd=ts.filter(t=>doneN(t)).length,op=co?!!co[c]:(ci===0||(last&&names.includes(last.n)));
+      h+='<details class="cat" data-c="'+esc(c)+'"'+(op?' open':'')+'><summary class="cat-h"><span class="section-title">'+esc(c)+'</span><span class="section-count">'+ts.length+' נושאים'+(dd?' · '+dd+' בלימוד':'')+'</span><span class="section-rule"></span>'+CH+'</summary><div class="list grid">'+ts.map(t=>topicRow(t)).join('')+'</div></details>';});
+  }else{
+    const r=TOPICS.map(t=>[t,score(t,q)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,8);const rm=refSearch(q).filter(([t])=>!r.some(x=>x[0]===t)),rmH=rm.length?head('לפי מראה מקום',rm.length)+'<div class="list">'+rm.map(([t,hs])=>topicRow(t,hs.map(short).join(' · '))).join('')+'</div>':'';
+    h+=(r.length?head('תוצאות',r.length)+'<div class="list">'+r.map(x=>topicRow(x[0])).join('')+'</div>'
+      :(rm.length?'':'<p class="note">לא נמצא נושא ל"'+esc(q)+'". נסה מילה אחרת, או <button class="link-btn" data-act="clear">הצג את כל הנושאים</button>.</p>'))+rmH;
+  }
+  h+=q?'<p class="note"><button class="link-btn" type="button" data-act="lib">חפש "'+esc(q)+'" כספר בספרייה</button></p>':mineSection();
+  content.innerHTML=h;loadDate();
+  const saveCat=()=>{const o={};content.querySelectorAll('details.cat').forEach(d=>o[d.dataset.c]=d.open);LS.s('catO',o);};
+  content.querySelectorAll('details.cat').forEach(d=>d.ontoggle=saveCat);
+  const all=v=>{content.querySelectorAll('details.cat').forEach(d=>{d.ontoggle=null;d.open=v;});saveCat();content.querySelectorAll('details.cat').forEach(d=>d.ontoggle=saveCat);};
+  const bo=$('cat-o'),bc=$('cat-c');if(bo)bo.onclick=()=>all(true);if(bc)bc.onclick=()=>all(false);
+}
+async function openTopicWorkspace(t){
+  if(!(window.Otzaria&&window.Otzaria.call)){toast('הפעולה זמינה רק בתוך אוצריא');return;}
+  try{const c=await window.Otzaria.call('ui.showConfirm',{title:'פתיחה בשולחן עבודה',content:'ייווצר שולחן עבודה בשם ״'+t.n+'״ ויפתחו בו מקורות הנושא (עד '+t.src.length+'). התוסף עצמו יישאר בשולחן העבודה הנוכחי, ואפשר לחזור אליו בכל עת.'});
+    if(!(c&&c.success&&c.data&&c.data.confirmed))return;}catch(e){return;}
+  const w=await rpc('workspace.create',{name:t.n.slice(0,100),switchTo:true,reuseExisting:true});
+  if(!w){toast('לא ניתן ליצור שולחן עבודה');return;}
+  await rpc('navigation.goTo',{target:'reading'});
+  let ok=0,miss=0;
+  for(const x of t.src){const d=await loadSource(x);if(!d||d.err||!d.book){miss++;continue;}
+    const r=await rpc('reader.openBook',{bookId:d.book.title,index:d.loc.start,navigateToPositionIfReused:true});if(r)ok++;else miss++;}
+  toast('נפתחו '+ok+' מקורות בשולחן העבודה ״'+t.n+'״'+(miss?' · '+miss+' לא נמצאו':''));
+}
+function renderTopic(t){
+  const my=rtok;let h='<div class="page-head"><div class="page-head-text"><h2 class="page-head-name">'+esc(t.n)+'</h2></div><button class="icon-btn star" type="button" data-act="fav" title="מועדף">'+(favs.includes(t.n)?'★':'☆')+'</button><button class="btn" type="button" data-act="ws" title="פותח את כל מקורות הנושא בשולחן עבודה חדש באוצריא">פתח בשולחן עבודה</button>'+(t.custom?'<button class="btn" type="button" data-act="edit">ערוך</button><button class="btn" type="button" data-act="del">מחק</button>':'')+'</div><div class="card"><small class="lbl">שאלת היסוד</small><p>'+esc(t.s)+'</p>'+(simaTxt(t)?'<div class="sima">מקומו בשולחן ערוך: <b>יורה דעה '+simaTxt(t)+'</b></div>':'')+'</div>'+ctaHtml(t);
+  h+=head('מסלול לימוד — לחץ לקריאה',t.src.length)+'<div class="list path">';
+  t.src.forEach((s,i)=>{const gk=s.direct?'':s.k==='גמרא'?'סוגיות בש״ס':'ראשונים ופוסקים',pg=i&&!t.src[i-1].direct&&(t.src[i-1].k==='גמרא'?'סוגיות בש״ס':'ראשונים ופוסקים');if(gk&&gk!==pg)h+='<div class="grp">'+gk+'</div>';h+='<button class="row'+(isDone(t,i)?' done':'')+'" type="button" data-act="read" data-i="'+i+'"><span class="badge" data-k="'+s.k+'">'+s.k+'</span><span class="row-body"><span class="row-title">'+esc(s.l)+'</span><span class="row-sub">'+esc(s.w||(s.direct||t.src.findIndex(x=>x.k===s.k)!==i?'':(HINT[s.k]||'')))+'</span></span><span class="row-count" id="st'+i+'">'+stMark(t,i)+'</span>'+CH+'</button>';});
+  h+='</div>';
+  const rel=(t.rel||[]).map(byName).filter(Boolean);
+  if(rel.length)h+=head('נושאים קשורים',rel.length)+'<div class="chips">'+rel.map(r=>'<button class="chip" type="button" data-act="topic" data-t="'+esc(r.n)+'">'+esc(r.n)+'</button>').join('')+'</div>';
+  content.innerHTML=h;
+  (async()=>{for(let i=0;i<t.src.length;i++){if(my!==rtok)return;const b=await findBook(t.src[i].b),e=$('st'+i);if(!e||my!==rtok)return;if(!b){e.textContent='לא מותקן';e.parentElement.classList.add('is-off');}}})();
+}
+const WANT={'טור':['בית יוסף','ב״ח'],'שו״ע':['ט״ז','ש״ך','פת״ש'],'גמרא':['רש״י','תוספות'],'רמב״ם':[]};
+function items(bd,list,label){
+  let shown=0,busy=false;const more=el('button','link-btn');
+  const load=async()=>{if(busy)return;busy=true;more.remove();const sp=el('p','note');sp.innerHTML='טוען'+SP;bd.appendChild(sp);
+    const part=list.slice(shown,shown+25);shown+=part.length;const cs=await contents(part);sp.remove();
+    part.forEach((l,i)=>{if(cs[i]==null||!String(cs[i]).trim())return;const it=el('div','it');it.appendChild(el('span','hd',l.targetHeRef||label));it.appendChild(frag(cs[i]));bd.appendChild(it);});
+    if(shown<list.length){more.textContent='טען עוד ('+(list.length-shown)+')';more.onclick=load;bd.appendChild(more);}busy=false;};
+  return load;
+}
+function layer(label,list,pref,noAuto){
+  const dt=el('details','layer'+(pref?' pref':'')),sm=document.createElement('summary'),bd=el('div','layer-body');
+  sm.innerHTML='<span class="row-body"><span class="row-title">'+esc(label)+'</span></span><span class="row-count">'+list.length+'</span>'+CH;
+  dt.append(sm,bd);const load=items(bd,list,label);let done=false;
+  dt.ontoggle=()=>{if(dt.open&&!done){done=true;load();}const has=openL.includes(label);if(dt.open&&!has)openL=[...openL,label].slice(-40);else if(!dt.open&&has)openL=openL.filter(x=>x!==label);LS.s('openL',openL);};if(!noAuto&&openL.includes(label))dt.open=true;return dt;
+}
+/* ===== תצוגה מקבילה: מקור + מפרש אחד, גלילה מסונכרנת ===== */
+const PAIRS={'גמרא':['רש״י','תוספות'],'טור':['בית יוסף','ב״ח'],'שו״ע':['ש״ך','ט״ז','פת״ש']};
+async function loadLines(d){
+  if(d.lines)return d.lines;
+  const ln=[];for(let a=d.loc.start;a<=d.loc.end;a++)ln.push({targetTitle:d.book.title,targetLine:a});
+  const cs=await contents(ln);
+  return d.lines=ln.map((l,i)=>({n:l.targetLine,t:cs[i]})).filter(x=>x.t&&String(x.t).trim());
+}
+function syncPanes(panes){
+  let sentinel=false,tmS,raf=0,last=null;
+  const pad=p=>parseFloat(getComputedStyle(p).paddingTop)||0;
+  const key=p=>p.dataset.main?'[data-line]':'[data-src]',val=e=>+(e.dataset.line!=null?e.dataset.line:e.dataset.src);
+  const topEl=p=>{const y=p.scrollTop+2;for(const e of p.querySelectorAll(key(p)))if(e.offsetTop+e.offsetHeight>y)return e;return null;};
+  const setAct=L=>panes.forEach(p=>{p.querySelectorAll('.act').forEach(e=>e.classList.remove('act'));p.querySelectorAll(key(p)).forEach(e=>{if(val(e)===L)e.classList.add('act');});});
+  const targetY=(o,L)=>{const ls=[...o.querySelectorAll(key(o))],t=ls.find(x=>val(x)>=L);
+    if(t)return t.offsetTop-pad(o);
+    return o.dataset.main&&ls.length?ls[ls.length-1].offsetTop-pad(o):o.scrollHeight;};
+  const align=(L,except,smooth)=>panes.forEach(o=>{if(o===except)return;const y=targetY(o,L);
+    if(smooth){o._exp=null;o.scrollTo({top:y,behavior:'smooth'});}
+    else{o.scrollTop=y;o._exp=o.scrollTop;}});
+  const drive=p=>{const e=topEl(p);if(!e)return;const L=val(e);setAct(L);align(L,p,false);};
+  panes.forEach(p=>{
+    p.addEventListener('scroll',()=>{
+      if(sentinel)return;
+      if(p._exp!=null&&Math.abs(p.scrollTop-p._exp)<=2){p._exp=null;return;}
+      last=p;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(last)drive(last);});
+    },{passive:true});
+    ['wheel','touchstart','pointerdown','keydown'].forEach(ev=>p.addEventListener(ev,()=>{panes.forEach(o=>o._exp=null);},{passive:true}));
+    p.addEventListener('click',ev=>{
+      const e=ev.target.closest(key(p));if(!e||ev.target.closest('a,button'))return;
+      if(String(window.getSelection()).trim())return;
+      const L=val(e);setAct(L);sentinel=true;clearTimeout(tmS);tmS=setTimeout(()=>{sentinel=false;},700);
+      align(L,p,true);
+    });
+  });
+  return {to:(L,o)=>{o.scrollTop=targetY(o,L);o._exp=o.scrollTop;setAct(L);}};
+}
+
+const BYMAS=[['חולין','חולין'],['פסחים','פסחים'],['עבודה זרה','(?:עבודה זרה|ע"ז|עכו"ם)'],['זבחים','זבחים'],['ביצה','ביצה'],['כריתות','כריתות'],['שבת','שבת'],['כתובות','כתובות'],['בכורות','בכורות'],['נדה','נדה'],['תמורה','תמורה'],['מנחות','מנחות'],['יבמות','יבמות'],['קידושין','קידושין'],['גיטין','גיטין'],['נדרים','נדרים'],['מכות','מכות'],['סנהדרין','סנהדרין'],['יומא','יומא'],['ברכות','ברכות'],['מעילה','מעילה'],['עירובין','עירובין'],['בבא קמא','(?:בבא קמא|ב"ק)'],['בבא מציעא','(?:בבא מציעא|ב"מ)'],['בבא בתרא','(?:בבא בתרא|ב"ב)'],['נזיר','נזיר'],['סוטה','סוטה'],['מגילה','מגילה'],['סוכה','סוכה'],['תענית','תענית']];
+const BYPRK={'כל הבשר':'חולין','גיד הנשה':'חולין','העור והרוטב':'חולין','השוחט':'חולין','הכל שוחטין':'חולין','בהמה המקשה':'חולין','אותו ואת בנו':'חולין','כסוי הדם':'חולין','הזרוע והלחיים':'חולין','אלו טרפות':'חולין','ראשית הגז':'חולין','שילוח הקן':'חולין','אין מעמידין':'עבודה זרה','כל הצלמים':'עבודה זרה','לפני אידיהן':'עבודה זרה','כל שעה':'פסחים','אלו עוברין':'פסחים','מקום שנהגו':'פסחים','תמיד נשחט':'פסחים','התערובות':'זבחים','הערל':'יבמות','לא יחפור':'בבא בתרא'};
+function byShas(items){
+  const text=items.map(x=>new DOMParser().parseFromString('<body>'+x.c+'</body>','text/html').body.textContent).join(' \n ').replace(/[״”“]/g,'"').replace(/[׳’‘]/g,"'").replace(/\s+/g,' ');
+  const inds=[];
+  BYMAS.forEach(([b,pat])=>{const re=new RegExp('(?:^|[\\s(\\[,.;:])[בדוהלמש]?'+pat+'(?=[\\s)\\],.;:]|$)','g');let m;while((m=re.exec(text)))inds.push([m.index,b]);});
+  Object.keys(BYPRK).forEach(k=>{const re=new RegExp('(?:פרק|פ\'|ר"פ|רפ"?)\\s*'+k.replace(/ /g,'\\s+'),'g');let m;while((m=re.exec(text)))inds.push([m.index,BYPRK[k]]);});
+  {const re=/פג"ה/g;let m;while((m=re.exec(text)))inds.push([m.index,'חולין']);}
+  const alt=BYMAS.map(x=>x[1]).join('|'),D='([א-ת]{1,3}(?:"[א-ת])?)',AM='(?:\\s*(?:ע"?\\s*([אב])|([.:])))';
+  const canon=n=>(BYMAS.find(([b,pat])=>new RegExp('^(?:'+pat+')$').test(n))||[])[0];
+  const okd=d=>/^(?:ק|ר|ש|ת)?[א-ת]{0,2}$/.test(d);
+  const out=[],seen={},un=[];let g;const grp=/\(([^()]{1,90})\)/g;
+  while((g=grp.exec(text))){
+    const tok=new RegExp('(?:('+alt+')\\s+(?:דף\\s+)?'+D+AM+'?|(?:דף\\s+)?'+D+AM+')','g');let t,cur=null;
+    while((t=tok.exec(g[1]))){
+      const named=!!t[1],daf=(named?t[2]:t[5]).replace(/"/g,'');if(!okd(daf))continue;
+      const am=named?(t[3]||(t[4]===':'?'ב':'א')):(t[6]||(t[7]===':'?'ב':'א'));
+      if(named)cur=canon(t[1]);
+      let b=cur;if(!b){let best=null;inds.forEach(([i,n])=>{if(i<g.index&&g.index-i<170&&(!best||i>best[0]))best=[i,n];});b=best&&best[1];}
+      const ctx=text.slice(Math.max(0,g.index-45),g.index).replace(/^\S*\s/,'').trim();
+      if(!b){un.push({d:daf,ctx});continue;}
+      const key=b+'|'+daf;if(seen[key])continue;seen[key]=1;out.push({b,d:daf,a:am,ctx});}}
+  return {found:out,unknown:un};
+}
+const byTopicCache={};
+async function byForTopic(t){
+  if(byTopicCache[t.n])return byTopicCache[t.n];
+  const res={found:[],unknown:[]},seen={};
+  for(const s of t.src){if(s.k!=='טור'||s.direct)continue;
+    const d2=await loadSource(s);if(!d2||d2.err||!d2.groups)continue;
+    const tf=tabsFor(d2),tab=tf.tabs.concat(tf.rest).find(x=>x.lab==='בית יוסף');if(!tab)continue;
+    const list=d2.groups[tab.title]||[],its=[];
+    for(let i=0;i<list.length;i+=25){const part=list.slice(i,i+25),cs=await contents(part);part.forEach((l,j)=>{if(cs[j]!=null&&String(cs[j]).trim())its.push({c:cs[j]});});}
+    const r=byShas(its);
+    r.found.forEach(x=>{const k=x.b+'|'+x.d;if(seen[k]){seen[k].from.push(s.l);return;}x.from=[s.l];seen[k]=x;res.found.push(x);});
+    res.unknown.push(...r.unknown);}
+  if(res.found.length)byTopicCache[t.n]=res;return res;}
+function byToggle(bp,my){
+  if(!bp.hidden){bp.hidden=true;return;}bp.hidden=false;bp.innerHTML='<p class="note">קורא את הבית יוסף של הנושא…</p>';
+  byForTopic(view.t).then(r=>{if(my!==rtok)return;bp.innerHTML='';
+    bp.append(el('h3','','הש״ס שבבית יוסף'),el('div','sub','הגמרות שהבית יוסף מזכיר בסימנים של הנושא ״'+view.t.n+'״. לחיצה על גמרא פותחת אותה, ואפשר לעבור ביניהן בחצים. הזיהוי אוטומטי, ולכן כדאי לוודא כל גמרא.'));
+    if(!r.found.length)bp.appendChild(el('p','note','לא זוהו מראי מקום לש״ס בבית יוסף של נושא זה, או שהבית יוסף לא נטען. אפשר לנסות שוב, או לעיין בטקסט שלו בעמודת הטור.'));
+    else{const src=r.found.map(x=>Object.assign(gem(x.b,x.d,'מובא בבית יוסף: '+x.ctx),{auto:true})),cur=view.t.src[view.i]&&view.t.src[view.i].l,ch=el('div','chips');
+      r.found.forEach((x,i)=>{const isc=cur===src[i].l,c=el('button','chip'+(isc?' cur':''));c.type='button';
+        c.append(el('b','',x.b+' '+x.d+(x.a==='ב'?':':'.')+(isc?' · הדף הנוכחי':'')),el('small','',x.ctx||''),el('small','','בבית יוסף · '+x.from.map(f=>f.replace(/^טור יורה דעה /,'')).join(', ')),el('em','autotag','זיהוי אוטומטי'));
+        c.onclick=()=>nav({name:'reader',t:{n:'הש״ס שבבית יוסף · '+view.t.n,src},i});ch.appendChild(c);});bp.appendChild(ch);}
+    if(r.unknown.length)bp.appendChild(el('p','note','מראי מקום שהמסכת שלהם לא זוהתה: '+r.unknown.map(x=>x.d).join(' · ')));
+    const cl=el('button','link-btn','סגור');cl.type='button';cl.onclick=()=>{bp.hidden=true;};bp.appendChild(cl);});}
+
+function buildSplit(rb,d,avail,tabs,kind,my){
+  const store=LS.g('sel',{});const DEFSEL={'גמרא':['רש״י','תוספות'],'טור':['ב״ח','בית יוסף'],'שו״ע':['ש״ך','ט״ז']},defSel=()=>{const D=(DEFSEL[kind]||[]).concat(kind==='שו״ע'&&LS.g('lay','daf')==='daf'?['פת״ש']:[]),f=avail.filter(w=>D.includes(w));return f.length?f:avail.slice(0,2);};let sel=Array.isArray(store[kind])?store[kind].filter(w=>avail.includes(w)):defSel();
+  d.cc=d.cc||{};
+  const getComm=lab=>d.cc[lab]||(d.cc[lab]=(async()=>{
+    const x=tabs.find(t=>t.lab===lab);if(!x)return null;const list=d.groups[x.title],out=[];
+    for(let i=0;i<list.length;i+=25){const part=list.slice(i,i+25),cs=await contents(part);
+      part.forEach((l,j)=>{if(cs[j]!=null&&String(cs[j]).trim())out.push({src:l.sourceLine,hd:l.targetHeRef||lab,c:cs[j]});});}
+    return out;})());
+  const bar=el('div','seg'),wrap=el('div','split'),bp=el('div','bypanel');bp.hidden=true;rb.append(bar,bp,wrap);
+  const mk=(txt,on,fn)=>{const b=el('button','btn'+(on?' on':''),txt);b.type='button';b.onclick=fn;return b;};
+  let gen=0,sync=null,curL=null,mainPane=null;const pf=LS.g('pfs',{});
+  const build=()=>{
+    if(mainPane){const y=mainPane.scrollTop+2,e=[...mainPane.querySelectorAll('[data-line]')].find(x=>x.offsetTop+x.offsetHeight>y);if(e)curL=+e.dataset.line;}
+    const me=++gen,daf=LS.g('lay','daf')==='daf';bar.innerHTML='';wrap.innerHTML='';wrap.className='split';sync=null;
+    bar.appendChild(el('span','stlabel','הצג לצד '+kind+':'));
+    avail.forEach(w=>bar.appendChild(mk(w,sel.includes(w),()=>{sel=sel.includes(w)?sel.filter(x=>x!==w):avail.filter(x=>sel.includes(x)||x===w);store[kind]=sel;LS.s('sel',store);build();})));
+    
+    
+    bar.appendChild(mk('ברירת מחדל',false,()=>{delete store[kind];LS.s('sel',store);sel=defSel();build();}));bar.appendChild(el('span','grow'));
+    const fb=mk(document.body.classList.contains('fsm')?'צא ממסך מלא':'מסך מלא',false,()=>{const o=document.body.classList.toggle('fsm');fb.textContent=o?'צא ממסך מלא':'מסך מלא';});fb.classList.add('fsb');bar.appendChild(fb);
+    bar.appendChild(mk(daf?'תצוגת עמודות':'צורת הדף',false,()=>{LS.s('lay',daf?'col':'daf');build();}));bar.appendChild(mk('תצוגה רגילה',false,()=>{LS.s('split',false);draw();}));
+    wrap.style.gridTemplateColumns='repeat('+(1+sel.length)+',minmax(0,1fr))';wrap.dataset.n=1+sel.length;
+    const mkPane=(lab,main)=>{const box=el('div','pbox'+(main?' mainbox':'')),hd=el('div','phead'),pn=el('div','pane');if(main)pn.dataset.main='1';
+      pn.style.setProperty('--pd',pf[lab]||0);hd.appendChild(el('span','phl',lab));
+      if(main&&kind==='גמרא'&&view.t&&view.t.src.some(x=>x.k==='טור')){const yb=el('button','pfb byb');yb.type='button';yb.title='פתח את הגמרות שהבית יוסף מביא בסימני הנושא';
+        yb.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:5px"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5v13C19.5 17 16 17 12 19c-4-2-7.5-2-10-.5z"/><path d="M12 6v13"/></svg>הש״ס שבבית יוסף';
+        yb.onclick=()=>byToggle(bp,my);
+        hd.appendChild(yb);}
+      [['א−',-1],['א+',1]].forEach(([t,dl])=>{const b=el('button','pfb',t);b.type='button';b.title='גודל גופן לעמודה';b.onclick=()=>{pf[lab]=Math.max(-6,Math.min(10,(pf[lab]||0)+2*dl));LS.s('pfs',pf);pn.style.setProperty('--pd',pf[lab]);};hd.appendChild(b);});
+      const sp=el('span','spin');pn.appendChild(sp);box.append(hd,pn);wrap.appendChild(box);return [pn,sp];};
+    const [pt,sp0]=mkPane(kind,true),panes=[pt];mainPane=pt;
+    loadLines(d).then(ls=>{if(me!==gen||my!==rtok)return;sp0.remove();
+      if(!ls.length){pt.appendChild(el('p','note','לא נמצא טקסט לקטע זה.'));return;}
+      ls.forEach(l=>{const e=document.createElement('p');e.dataset.line=l.n;e.appendChild(frag(l.t));pt.appendChild(e);});if(sync&&curL!=null)sync.to(curL,pt);});
+    sel.forEach(w=>{const [pc,sp]=mkPane(w,false);panes.push(pc);
+      getComm(w).then(items=>{if(me!==gen||my!==rtok)return;sp.remove();
+        if(!items){pc.appendChild(el('p','note','המפרש לא נמצא בספרייה.'));return;}
+        if(!items.length){pc.appendChild(el('p','note','אין הערות בקטע זה.'));return;}
+        items.forEach(o=>{const it=el('div','it');it.dataset.src=o.src;it.appendChild(el('span','hd',o.hd));it.appendChild(frag(o.c));
+          if((kind==='טור'||kind==='שו״ע')&&['בית יוסף','ב״ח','ט״ז','ש״ך'].includes(w)){const r=byShas([{c:o.c}]);
+            if(r.found.length){const row=el('div','itg');row.appendChild(el('span','itgl','גמרות:'));
+              r.found.forEach((x,i)=>{const b=el('button','chip mini');b.type='button';b.title='זיהוי אוטומטי — כדאי לוודא';b.textContent=x.b+' '+x.d+(x.a==='ב'?':':'.');
+                b.onclick=()=>nav({name:'reader',t:{n:'מראי מקום · '+w,src:r.found.map(y=>Object.assign(gem(y.b,y.d,'מובא ב'+w+': '+y.ctx),{auto:true}))},i});row.appendChild(b);});it.appendChild(row);}}
+          pc.appendChild(it);});if(sync&&curL!=null)sync.to(curL,pc);});});
+    {const LY={'גמרא':['רש״י','תוספות'],'שו״ע':['ש״ך','ט״ז'],'טור':['ב״ח','בית יוסף']}[kind];
+      if(LY){const bx=n=>[...wrap.children].find(b=>{const l=b.querySelector('.phl');return l&&l.textContent===n;}),M=wrap.children[0],ord=[];
+        if(sel.includes(LY[0]))ord.push(bx(LY[0]));ord.push(M);if(sel.includes(LY[1]))ord.push(bx(LY[1]));
+        sel.filter(w=>!LY.includes(w)).forEach(w=>ord.push(bx(w)));
+        if(ord.every(Boolean)){const cols=a=>a.map(x=>x===M?'minmax(0,1.5fr)':'minmax(0,1fr)').join(' ');
+          if(daf){const ex=sel.filter(w=>!LY.includes(w)).map(bx),top=ord.filter(x=>!ex.includes(x)),tr=el('div','daf-top'),br=el('div','daf-bot');
+            tr.append(...top);tr.style.gridTemplateColumns=cols(top);wrap.append(tr);
+            if(ex.length){br.append(...ex);br.style.gridTemplateColumns=ex.length===2&&top.length===3?'minmax(0,2.5fr) minmax(0,1fr)':'repeat('+ex.length+',minmax(0,1fr))';wrap.append(br);}
+            wrap.classList.add('daf');wrap.classList.toggle('hasbot',!!ex.length);wrap.style.gridTemplateColumns='';}
+          else{wrap.append(...ord);wrap.style.gridTemplateColumns=cols(ord);}}}}
+    sync=syncPanes(panes);
+  };
+  build();
+}
+async function renderReader(t,idx){
+  const my=rtok,s=t.src[idx];
+  const sc=parseFloat((()=>{try{return localStorage.getItem('rt_scale')}catch(e){return null}})())||1;document.documentElement.style.setProperty('--scale',sc);
+  let h='<div class="bar">'+stepperHtml(t,idx)+'<div class="fs"><button class="btn" type="button" data-act="fs" data-d="-1" title="הקטן">א−</button><button class="btn" type="button" data-act="fs" data-d="1" title="הגדל">א+</button></div></div>';
+  h+='<div class="page-head"><div class="page-head-text"><h2 class="page-head-name">'+esc(s.l)+'</h2><div class="page-head-meta">'+esc(t.n)+'</div>'+(s.auto?'<span class="autob" title="הגמרא הוצעה מזיהוי אוטומטי של מראה המקום">זיהוי אוטומטי · כדאי לוודא</span>':'')+'</div>'+(byName(t.n)?'<button class="btn" type="button" data-act="bm">'+(isBm(t,s)?'🔖 בסימניות':'🔖 סימנייה')+'</button>':'')+'<button class="btn" type="button" data-act="open">פתח באוצריא</button></div>'+hintHtml(s)+'<div id="rb"><p class="note">טוען את המקור'+SP+'</p></div>';
+  content.innerHTML=h;curData=null;
+  const d=await loadSource(s);if(my!==rtok)return;curData=d;
+  if(s.direct&&d.book){const nm=content.querySelector('.page-head-name');if(nm)nm.textContent=d.book.title;$('title').textContent=d.book.title;}
+  const rb=$('rb');rb.innerHTML='';
+  if(d.err||!d.book){rb.innerHTML='<p class="note">'+esc(d.err||'שגיאה')+'.</p>'+(d.detail?'<p class="note" style="font-size:.82em;user-select:text">'+esc(d.detail)+'</p>':'')+'<p class="note"><button class="link-btn" type="button" data-act="retry">נסה שוב</button> · <button class="link-btn" type="button" data-act="diag">פתח בדיקת חיבור</button></p>';return;}
+  const kind=s.direct?(/^(טור|ארבעה טורים)/.test(N(d.book.title))?'טור':/שולחן ערוך/.test(N(d.book.title))?'שו״ע':null):s.k;
+  if(kind==='טור'){const bad=Object.values(d.groups).flat().filter(l=>/אורח חיים|אבן העזר|חושן משפט/.test(l.targetHeRef||'')).length;
+    if(bad){const w=el('p','note','⚠ '+bad+' קישורים מצביעים על חלק אחר של הטור (לא יורה דעה). אם המקור נראה שגוי, פתח בדיקת חיבור.');rb.appendChild(w);}}
+  const tf=tabsFor(d),tabs0=tf.tabs.concat(tf.rest.slice(0,8)),base=(PAIRS[kind]||[]).filter(w=>tabs0.find(x=>x.lab===w)),avail=base.concat(tf.rest.slice(0,8).map(x=>x.lab).filter(l=>!base.includes(l)));
+  const useSplit=avail.length>0&&LS.g('split',true);
+  content.classList.toggle('wide',!!useSplit);
+  if(useSplit)buildSplit(rb,d,avail,tabs0,kind,my);
+  else if(avail.length){const sb=el('div','seg'),b=el('button','btn','תצוגה מקבילה');b.type='button';b.onclick=()=>{LS.s('split',true);draw();};sb.appendChild(b);rb.appendChild(sb);}
+  if(!useSplit&&kind==='גמרא'&&t.src.some(x=>x.k==='טור')){const bb=el('div','seg'),bp2=el('div','bypanel'),b2=el('button','btn accent');b2.type='button';b2.textContent='הש״ס שבבית יוסף';b2.title='פתח את הגמרות שהבית יוסף מביא בסימני הנושא';bp2.hidden=true;b2.onclick=()=>byToggle(bp2,my);bb.appendChild(b2);rb.append(bb,bp2);}
+  if(!useSplit){rb.insertAdjacentHTML('beforeend',head('טקסט המקור'));
+  const tx=el('div','text');(d.main||'').split(/\n{2,}/).filter(x=>x.trim()).forEach(x=>{const e=document.createElement('p');e.appendChild(frag(x));tx.appendChild(e);});if(!tx.firstChild)tx.textContent='לא נמצא טקסט לקטע זה.';const ps=[...tx.children];
+  if(ps.length>3){ps.slice(2).forEach(x=>x.hidden=true);rb.appendChild(tx);const mb=el('button','btn','המשך הקטע ('+(ps.length-2)+' פסקאות)');mb.type='button';mb.style.marginTop='10px';mb.onclick=()=>{ps.forEach(x=>x.hidden=false);mb.remove();};rb.appendChild(mb);}
+  else rb.appendChild(tx);}
+  const {tabs,rest}=tabsFor(d),want=s.direct?(/^(טור|ארבעה טורים)/.test(N(d.book.title))?WANT['טור']:/שולחן ערוך/.test(N(d.book.title))?WANT['שו״ע']:[]):(WANT[s.k]||[]),pref=want.map(w=>[w,tabs.find(x=>x.lab===w)]);
+  const others=[...tabs.filter(x=>!want.includes(x.lab)),...rest];
+  if(want.length&&!useSplit){
+    rb.insertAdjacentHTML('beforeend',head('מפרשים',pref.filter(p=>p[1]).length,'<button class="link-btn" type="button" data-act="all">פתח הכול</button>'));
+    pref.forEach(([w,x])=>{if(x)rb.appendChild(layer(w,d.groups[x.title],true));else{const r=el('div','row is-off');r.innerHTML='<span class="row-body"><span class="row-title">'+esc(w)+'</span></span><span class="row-count">לא נמצא בספרייה</span>';rb.appendChild(r);}});
+  }
+  const vis=want.length?[]:others.slice(0,4),hid=want.length?others:others.slice(4),rf=Object.entries(d.refs).sort((a,b)=>b[1].length-a[1].length);
+  if(vis.length){rb.insertAdjacentHTML('beforeend',head('מפרשים',vis.length));vis.forEach(x=>rb.appendChild(layer(x.lab,d.groups[x.title])));}
+  const moreN=hid.length+rf.length;
+  if(moreN){const mb=el('details','more'),ms=document.createElement('summary'),mbd=el('div','more-body');ms.innerHTML='<span class="row-body"><span class="row-title">עוד מפרשים וספרים מקושרים</span></span><span class="row-count">'+moreN+'</span>'+CH;mb.append(ms,mbd);
+    hid.forEach(x=>mbd.appendChild(layer(x.lab,d.groups[x.title],false,true)));rf.forEach(([title,list])=>mbd.appendChild(layer(title,list,false,true)));rb.appendChild(mb);}
+  stepFooter(rb,t,idx);
+}
+/* ===== שינון: קלפי חזרה ===== */
+let deck=[],ci=0,flip=false,cdone=0;
+const DAY=864e5,BOX=[0,1,3,7,21];
+const cardSt=()=>LS.g('cards',{});
+const dueCount=()=>{const c=cardSt(),n=Date.now();return TOPICS.filter(t=>c[t.n]&&c[t.n].due<=n).length;};
+function buildDeck(){
+  const c=cardSt(),n=Date.now(),rnd=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const due=TOPICS.filter(t=>c[t.n]&&c[t.n].due<=n),fresh=TOPICS.filter(t=>!c[t.n]),later=TOPICS.filter(t=>c[t.n]&&c[t.n].due>n);
+  deck=[...rnd(due),...rnd(fresh),...rnd(later)].slice(0,10);ci=0;flip=false;cdone=0;
+}
+function renderCards(){
+  if(!deck.length)buildDeck();
+  if(ci>=deck.length){content.innerHTML='<div class="card hero cover"><div class="orn">❖ ❖ ❖</div><h2>סיימת את הסבב</h2><p class="sub">חזרת על '+cdone+' נושאים. הקלפים שלא ידעת יחזרו אליך מוקדם, והשאר ירחיקו בהדרגה.</p><p style="margin-top:12px"><button class="btn on" type="button" data-act="cardsnew">סבב נוסף</button> <button class="btn" type="button" data-act="home">לדף הבית</button></p></div>';return;}
+  const t=deck[ci];let h='<div class="deckbar"><span>קלף '+(ci+1)+' מתוך '+deck.length+'</span><span class="meter"><span style="width:'+Math.round(ci/deck.length*100)+'%"></span></span></div>';
+  h+='<div class="flash"><div class="flash-q">'+esc(t.n)+'</div>';
+  if(!flip){h+='<p class="flash-p">מהו היסוד בנושא הזה, ואיפה הוא נלמד בגמרא, בטור ובשולחן ערוך? נסה לענות לעצמך לפני שתפתח.</p><button class="btn on big" type="button" data-act="flip">הצג תשובה</button>';}
+  else{
+    h+='<p class="flash-a">'+esc(t.s)+'</p>'+(simaTxt(t)?'<div class="sima">שולחן ערוך יורה דעה <b>'+simaTxt(t)+'</b></div>':'')+'<ul class="flash-l">'+t.src.map(x=>'<li><span class="badge" data-k="'+esc(x.k)+'">'+esc(x.k)+'</span> '+esc(x.l)+'</li>').join('')+'</ul>';
+    const ns=t.src.map((x,i)=>nts[sk(t,i)]?'<li><b>'+esc(x.l)+':</b> '+esc(nts[sk(t,i)])+'</li>':'').join('');
+    if(ns)h+='<div class="flash-n"><small class="lbl">ההערות שלך</small><ul class="flash-l">'+ns+'</ul></div>';
+    h+='<div class="flash-btns"><button class="btn" type="button" data-act="grade" data-g="0">לא ידעתי</button><button class="btn" type="button" data-act="grade" data-g="1">ידעתי</button><button class="btn on" type="button" data-act="grade" data-g="2">קל לי</button></div>';
+  }
+  content.innerHTML=h+'</div>';
+}
+function grade(g){
+  const t=deck[ci],c=cardSt(),b=c[t.n]?c[t.n].b:0,nb=g===0?0:Math.min(4,b+(g===2?2:1));
+  c[t.n]={b:nb,due:Date.now()+BOX[nb]*DAY};LS.s('cards',c);cdone++;ci++;flip=false;renderCards();content.scrollTop=0;
+}
+/* ===== סיכום לימוד, הדפסה וייצוא PDF ===== */
+function renderSummary(){
+  const rows=TOPICS.filter(t=>doneN(t)||t.src.some((_,i)=>nts[sk(t,i)]||rv[sk(t,i)]));
+  let h='<div class="page-head"><div class="page-head-text"><h2 class="page-head-name">סיכום לימוד</h2><div class="page-head-meta">'+esc(heDate||'')+'</div></div><span class="noprint"><button class="btn on" type="button" data-act="pdf">ייצוא ל-PDF</button> <button class="btn" type="button" data-act="print">הדפס</button></span></div>';
+  if(!rows.length)h+='<p class="note">עדיין לא סימנת שלבים ולא כתבת הערות. פתח נושא, למד, וכתוב מה למדת בשלב "סיכום והערות שלי" — והכול יופיע כאן.</p>';
+  rows.forEach(t=>{
+    h+='<section class="sum-t"><h3>'+esc(t.n)+'<small> · '+doneN(t)+' מתוך '+t.src.length+' שלבים'+(simaTxt(t)?' · שו״ע יו״ד '+simaTxt(t):'')+'</small></h3><ul class="sum-l">';
+    t.src.forEach((x,i)=>{const k=sk(t,i);h+='<li class="'+(isDone(t,i)?'ok':'')+'"><span class="sum-m">'+(isDone(t,i)?'✓':'○')+'</span> <b>'+esc(x.l)+'</b>'+(rv[k]?' <span class="sum-r">⟲ לחזור</span>':'')+(nts[k]?'<div class="sum-n">'+esc(nts[k])+'</div>':'')+'</li>';});
+    h+='</ul></section>';
+  });
+  content.innerHTML=h;loadDate().then(()=>{const e=content.querySelector('.page-head-meta');if(e&&heDate)e.textContent=heDate;});
+}
+async function exportSummary(kind){
+  const r=await rpc(kind==='pdf'?'ui.exportPdf':'ui.print',kind==='pdf'?{fileName:'סיכום לימוד — איסור והיתר',pageSize:'a4',orientation:'portrait',marginMm:14,printBackgrounds:false}:{jobName:'סיכום לימוד — איסור והיתר',pageSize:'a4',marginMm:14});
+  toast(r===null?'הפעולה לא זמינה':(r&&(r.saved||r.printed)?(kind==='pdf'?'נשמר כ-PDF':'נשלח להדפסה'):'בוטל'));
+}
+/* ===== אירועים ===== */
+content.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='topic'){qv='';$('qi').value='';$('qc').hidden=true;nav({name:'topic',t:byName(b.dataset.t)});}
+  else if(a==='read'){const t=view.t;if(view.name==='reader'){view={name:'reader',t,i:+b.dataset.i};draw();}else nav({name:'reader',t,i:+b.dataset.i});}
+  else if(a==='fav'){const n=view.t.n;favs=favs.includes(n)?favs.filter(x=>x!==n):[n,...favs];LS.s('favs',favs);b.textContent=favs.includes(n)?'★':'☆';}
+  else if(a==='bm'){const t=view.t,x=t.src[view.i],k=bmKey(t,x);bms=isBm(t,x)?bms.filter(y=>y!==k):bms.concat(k);LS.s('bm',bms);b.textContent=isBm(t,x)?'🔖 בסימניות':'🔖 סימנייה';toast(isBm(t,x)?'נוסף לסימניות':'הוסר מהסימניות');}
+  else if(a==='resume'){const t=byName(b.dataset.t);if(t){stack=[{name:'home'}];view={name:'reader',t,i:+b.dataset.i};draw();}}
+  else if(a==='add'){editTopic(null);}
+  else if(a==='edit'){editTopic(view.t);}
+  else if(a==='del'){if(b.dataset.sure)delTopic(view.t);else{b.dataset.sure='1';b.textContent='לחץ שוב לאישור';}}
+  else if(a==='save'){saveTopic();}
+  else if(a==='cancel'){editing=null;draw();}
+  else if(a==='lib'){nav({name:'lib',q:qv.trim()});}
+  else if(a==='book'){rpc('reader.openBook',{bookId:b.dataset.b,index:0});}
+  else if(a==='retry'){const s=view.t.src[view.i];delete srcCache[s.direct?'d'+s.direct.id+':'+s.direct.index:s.l];if(s.b)delete bookCache[s.b.q.join('|')];draw();}
+  else if(a==='rv'){const k=sk(view.t,view.i);if(rv[k])delete rv[k];else rv[k]=1;LS.s('review',rv);b.classList.toggle('on',!!rv[k]);b.textContent=rv[k]?'⟲ מסומן לחזרה':'⟲ סמן לחזרה';}
+  else if(a==='fin'){const t=view.t,i=view.i;dn[sk(t,i)]=Date.now();LS.s('done',dn);
+    if(i<t.src.length-1){toast('השלב הושלם ✓');view={name:'reader',t,i:i+1};draw();}else{stack=[{name:'home'}];view={name:'topic',t};draw();toast('סיימת את המסלול');}}
+  else if(a==='reset'){if(b.dataset.sure){view.t.src.forEach((_,i)=>delete dn[sk(view.t,i)]);LS.s('done',dn);draw();}else{b.dataset.sure='1';b.textContent='לחץ שוב לאישור';}}
+  else if(a==='clear'){qv='';$('qi').value='';$('qc').hidden=true;draw();}
+  else if(a==='diag'){nav({name:'diag'});}
+  else if(a==='cards'){deck=[];nav({name:'cards'});}
+  else if(a==='cardsnew'){deck=[];renderCards();content.scrollTop=0;}
+  else if(a==='flip'){flip=true;renderCards();}
+  else if(a==='grade'){grade(+b.dataset.g);}
+  else if(a==='summary'){nav({name:'summary'});}
+  else if(a==='pdf'||a==='print'){exportSummary(a);}
+  else if(a==='home'){stack=[];view={name:'home'};draw();}
+  else if(a==='all'){content.querySelectorAll('details.layer.pref').forEach(d=>d.open=true);}
+  else if(a==='fs'){setScale(curScale()+.1*+b.dataset.d);}
+  else if(a==='ws'){openTopicWorkspace(view.t);}
+  else if(a==='open'){(async()=>{if(!curData||!curData.book){toast('הספר אינו זמין');return;}const st=curData.loc.start;await rpc('reader.openBook',{bookId:curData.book.title,index:st});const hl=()=>rpc('reader.scrollToSection',{sectionIndex:st,highlight:true});setTimeout(async()=>{const ok=await hl();if(!ok)setTimeout(hl,900);},700);})();}
+});
+$('back').onclick=back;
+const LK=/otzaria:\/\/open\/book\/(\d+)(?:\?(?:[^ ]*&)?index=(\d+))?/;
+function openLink(v){const m=LK.exec(v);if(!m)return false;qv='';$('qi').value='';$('qc').hidden=true;stack=[{name:'home'}];
+  view={name:'reader',t:{n:'קישור מאוצריא',src:[{k:'קישור',l:'קישור מאוצריא',direct:{id:+m[1],index:+(m[2]||0)}}]},i:0};draw();return true;}
+$('diag').onclick=()=>{$('szp').hidden=true;nav({name:'diag'});};
+async function renderDiag(){
+  const my=rtok,G=n=>({q:[n],must:[n]});
+  content.innerHTML='<div class="page-head"><div class="page-head-text"><h2 class="page-head-name">בדיקת חיבור</h2><div class="page-head-meta">בודק שהתוסף מוצא את הספרים ואת המקומות בהם בספרייה שלך</div></div></div><div class="list" id="dg"></div>';
+  const checks=[['טור יורה דעה — סימן צח',TURB,['סימן צח'],1611],['טור יורה דעה — סימן קה (קיים גם באו״ח)',TURB,['סימן קה']],['שולחן ערוך יורה דעה — סימן צח',SAB,['סימן צח']],['רמב״ם — מאכלות אסורות פרק ט',RMB,['הלכות מאכלות אסורות','פרק ט']],['חולין דף קיג.',G('חולין'),['דף קיג.']],['פסחים דף ל.',G('פסחים'),['דף ל.']],['עבודה זרה דף עה.',G('עבודה זרה'),['דף עה.']],['ביצה דף ג.',G('ביצה'),['דף ג.']],['זבחים דף עח.',G('זבחים'),['דף עח.']],['כריתות דף כא.',G('כריתות'),['דף כא.']]];
+  for(const [label,def,ref,exp] of checks){
+    if(my!==rtok)return;
+    const row=el('div','row');row.innerHTML='<span class="row-body"><span class="row-title">'+esc(label)+'</span><span class="row-sub">בודק…</span></span>';$('dg').appendChild(row);
+    let msg,ok=false;const book=await findBook(def);
+    if(!book)msg='הספר לא נמצא · '+(bookTrace[def.q.join('|')]||'');
+    else{const from=await fromIdx(book,def),loc=await locate(book,ref,null,from);
+      if(!loc)msg='המקום לא נמצא · '+tocSample(book)+' · מחפש: '+ref.join(' › ');
+      else{const l=await rpc('library.getLinks',{bookId:book.title,startLine:loc.start,endLine:Math.min(loc.end,loc.start+199)}),n=l&&l.links?l.links.length:null;
+        ok=!(from&&loc.start<from);msg=(ok?'':'⚠ חלק שגוי (אורח חיים?) · ')+'נמצא "'+book.title+'" · שורה '+loc.start+(exp?(loc.start===exp?' (כצפוי)':' (צפוי '+exp+')'):'')+' · '+(n==null?'קישורים: לא זמין':n+' קישורים');}}
+    const sub=row.querySelector('.row-sub');sub.textContent=(ok?'✓ ':'✗ ')+msg;sub.style.whiteSpace='normal';if(!ok)sub.style.color='var(--color-error)';
+  }
+}
+let dt;$('qi').addEventListener('input',()=>{clearTimeout(dt);$('qc').hidden=!$('qi').value;if(openLink($('qi').value))return;dt=setTimeout(()=>{qv=$('qi').value;stack=[];view={name:'home'};draw();},160);});
+$('qi').addEventListener('keydown',e=>{if(e.key==='Enter'&&qv.trim()){const r=TOPICS.map(t=>[t,score(t,qv)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1])[0];if(r){qv='';$('qi').value='';$('qc').hidden=true;stack=[{name:'home'}];view={name:'topic',t:r[0]};draw();}else{stack=[{name:'home'}];view={name:'lib',q:qv.trim()};draw();}}});
+$('qc').onclick=()=>{qv='';$('qi').value='';$('qc').hidden=true;stack=[];view={name:'home'};draw();$('qi').focus();};
+
+/* ===== עיצוב לפי ערכת הנושא של אוצריא ===== */
+function applyTheme(theme){
+  if(!theme||!theme.colorScheme)return;
+  const cs=theme.colorScheme,r=document.documentElement,set=(k,v)=>{if(v)r.style.setProperty(k,v)};
+  set('--color-primary',cs.primary);set('--color-on-primary',cs.onPrimary);set('--color-secondary',cs.secondary);set('--color-on-secondary',cs.onSecondary);set('--color-tertiary',cs.tertiary);
+  set('--color-surface',cs.surface);set('--color-on-surface',cs.onSurface);set('--color-on-surface-variant',cs.onSurfaceVariant);
+  set('--color-surface-container-high',cs.surfaceContainerHigh);set('--color-surface-container-highest',cs.surfaceContainerHighest);
+  set('--color-error',cs.error);set('--color-on-error',cs.onError);set('--color-outline',cs.outline);
+  const rgba=(h,a)=>/^#[0-9a-fA-F]{6}$/.test(h||'')?'rgba('+parseInt(h.slice(1,3),16)+','+parseInt(h.slice(3,5),16)+','+parseInt(h.slice(5,7),16)+','+a+')':null;
+  set('--color-primary-subtle',rgba(cs.primary,.12));set('--color-primary-tint',rgba(cs.primary,.06));set('--color-primary-edge',rgba(cs.primary,.35));
+  set('--color-secondary-subtle',rgba(cs.secondary,.12));set('--color-line',rgba(cs.outline,.25));
+  document.body.classList.toggle('dark-mode',theme.mode==='dark');
+  const t=theme.typography;
+  if(t){
+    if(t.uiFontFamily)set('--font-ui',"'"+t.uiFontFamily+"', system-ui, sans-serif");
+    if(t.fontFamily)set('--font-main',"'"+t.fontFamily+"', 'David', serif");
+    if(t.fontSize)set('--reading-size',Math.max(17,Math.min(26,Math.round(t.fontSize*.78)))+'px');
+    if(t.lineHeight)set('--line-height',String(t.lineHeight));
+    if(t.commentatorsFontFamily)set('--font-comm',"'"+t.commentatorsFontFamily+"', 'David', serif");
+    if(t.commentatorsFontSize)set('--comm-size',Math.max(15,Math.min(22,Math.round(t.commentatorsFontSize*.78)))+'px');
+  }
+}
+if(window.Otzaria&&window.Otzaria.on){window.Otzaria.on('plugin.boot',p=>{if(p&&p.theme)applyTheme(p.theme);stateSync();});window.Otzaria.on('theme.changed',t=>applyTheme(t));}
+mine.forEach(m=>{if(m&&m.n&&Array.isArray(m.lines)&&!TOPICS.some(t=>t.n===m.n))TOPICS.push(mkTopic(m));});
+function onRef(p){curRef=flat(p);const sig=refMatch(curRef).map(x=>x[0].n).join('|');
+  if(sig!==curSig){curSig=sig;if(view.name==='home'&&!qv.trim()&&!editing){const y=content.scrollTop;renderHome();content.scrollTop=y;}}}
+if(window.Otzaria&&window.Otzaria.on){try{window.Otzaria.on('reader.current_ref_changed',onRef);}catch(e){}}
+(async()=>{for(const m of ['reader.getCurrentRef','reader.getCurrentState']){const r=await rpc(m,{});if(r){onRef(r);break;}}})();
+document.addEventListener('keydown',e=>{
+  const tg=e.target&&e.target.tagName,typing=tg==='INPUT'||tg==='TEXTAREA';
+  if(e.key==='Escape'){if(typing){if(e.target===$('qi')&&$('qi').value)$('qc').click();e.target.blur();}else if(view.name!=='home')back();return;}
+  if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='/'){e.preventDefault();$('qi').focus();}
+  else if(view.name==='reader'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
+    const n=view.i+(e.key==='ArrowLeft'?1:-1);if(n>=0&&n<view.t.src.length){e.preventDefault();view={name:'reader',t:view.t,i:n};draw();}}
+});
+function curScale(){return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--scale'))||1;}
+function setScale(n){n=Math.max(.8,Math.min(1.8,Math.round(n*10)/10));document.documentElement.style.setProperty('--scale',n);try{localStorage.setItem('rt_scale',n)}catch(e){}saveState();const l=$('szv');if(l)l.textContent=Math.round(n*100)+'%';return n;}
+try{const v=parseFloat(localStorage.getItem('rt_scale'));if(v)document.documentElement.style.setProperty('--scale',v);}catch(e){}
+setScale(curScale());
+$('sz').onclick=e=>{e.stopPropagation();$('szp').hidden=!$('szp').hidden;};
+const syncPop=()=>{const on=(sel,v)=>$('szp').querySelectorAll(sel).forEach(b=>b.classList.toggle('on',v(b)));
+  on('[data-wd]',b=>(b.dataset.wd==='1')===!!LS.g('wide',true));on('[data-sp]',b=>(b.dataset.sp==='1')===!!LS.g('split',true));on('[data-lay]',b=>b.dataset.lay===LS.g('lay','daf'));on('[data-nt]',b=>(b.dataset.nt==='1')===!!LS.g('notes',true));};
+$('sz').addEventListener('click',()=>{syncPop();setTimeout(()=>$('sz').classList.toggle('open',!$('szp').hidden),0);});
+$('szp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.sz!=null){e.stopPropagation();const d=+b.dataset.sz;setScale(d===0?1:curScale()+.1*d);return;}
+  if(b.dataset.wd!=null){e.stopPropagation();LS.s('wide',b.dataset.wd==='1');applyWide();if(b.dataset.wd!=='1'&&['home','topic','cards','summary','lib','diag'].includes(view.name))content.classList.remove('wide');syncPop();return;}
+  if(b.dataset.sp!=null){e.stopPropagation();LS.s('split',b.dataset.sp==='1');syncPop();if(!['home','topic'].includes(view.name))draw();return;}
+  if(b.dataset.nt!=null){e.stopPropagation();LS.s('notes',b.dataset.nt==='1');document.body.classList.toggle('nonotes',b.dataset.nt!=='1');syncPop();return;}
+  if(b.dataset.lay!=null){e.stopPropagation();LS.s('lay',b.dataset.lay);syncPop();if(!['home','topic'].includes(view.name))draw();return;}
+  if(b.dataset.reset){e.stopPropagation();['sel','pfs','lay','wide','split','catO','scale','notes','bm'].forEach(k=>{try{localStorage.removeItem('rt_'+k)}catch(x){}});setScale(1);syncPop();draw();toast('ההגדרות אופסו');}});
+document.addEventListener('click',e=>{if(!e.target.closest('#szp')&&!e.target.closest('#sz')){$('szp').hidden=true;$('sz').classList.remove('open');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('szp').hidden=true;});
+(function migrate(){const mp={};TOPICS.forEach(t=>t.src.forEach(x=>{if(x.o&&x.o!==x.l)mp[t.n+'::'+x.o]=t.n+'::'+x.l;}));
+  [[dn,'done'],[nts,'notes'],[rv,'review']].forEach(([o,k])=>{let ch=false;Object.keys(o).forEach(key=>{if(mp[key]&&!(mp[key] in o)){o[mp[key]]=o[key];delete o[key];ch=true;}});if(ch)LS.s(k,o);});})();
+draw();
+(async()=>{const th=await rpc('app.getTheme',{});if(th)applyTheme(th);})();
+$('qi').focus();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fsm')){document.body.classList.remove('fsm');document.querySelectorAll('.fsb').forEach(b=>b.textContent='מסך מלא');}});
+</script>
+</body>
+</html>

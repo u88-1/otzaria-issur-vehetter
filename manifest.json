@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "com.otzaria.related-topics",
+  "name": "איסור והיתר",
+  "version": "1.22.0",
+  "description": "כתוב נושא באיסור והיתר וקבל את הסוגיות והמקורות: גמרא, רמב״ם, טור, בית יוסף, ב״ח, שו״ע, ט״ז, ש״ך, פת״ש ואחרונים — הכול נקרא בתוך התוסף.",
+  "author": "u88-1",
+  "minAppVersion": "0.9.97",
+  "sdkVersion": "1.x",
+  "stability": "experimental",
+  "entrypoint": "index.html",
+  "permissions": [
+    "library.books.read",
+    "library.content.read",
+    "library.links.read",
+    "reader.open",
+    "events.subscribe:reader.current_ref_changed",
+    "calendar.read",
+    "plugin.storage.read",
+    "plugin.storage.write",
+    "workspace.manage",
+    "navigation.write",
+    "ui.feedback"
+  ],
+  "contributes": {
+    "toolTab": {
+      "title": "איסור והיתר",
+      "order": 320,
+      "defaultPinned": true,
+      "iconName": "book_24_regular"
+    }
+  },
+  "icon": "icon/icon.png"
+}
